@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[height=3.4cm,keepaspectratio]{LogoUTEQ.png}\par
+  \vspace{0.65cm}
+  {\Large\bfseries Universidad Técnica Estatal de Quevedo\par}
+  \vspace{0.25cm}
+  {\large Sección Médico Ocupacional\par}
+
+  \vfill
+  \rule{0.24\textwidth}{0.55pt}\par
+  \vspace{0.7cm}
+  {\Huge\bfseries Especificación de\\[0.18em] requisitos de software\par}
+  \vspace{0.6cm}
+  {\Large Sistema Web de Gestión\\[0.15em] Médica Ocupacional\par}
+  \vspace{0.85cm}
+  {\large Proyecto de prácticas preprofesionales\par}
+
+  \vfill
+  {\bfseries ERS v0.1\par}
+  Borrador para revisión de la tutora laboral\par
+  \vspace{0.35cm}
+  8 de diciembre de 2026\par
+  \vspace*{0.6cm}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{Introducción}
+\subsection{Contexto y problema}
+La Sección Médico Ocupacional de la Universidad Técnica Estatal de Quevedo (UTEQ) registra su trabajo en formularios, hojas de cálculo y documentos distribuidos en varias carpetas. Durante el levantamiento, la doctora explicó que vuelve a escribir datos personales y laborales al preparar distintos registros de una misma persona. La dispersión también dificulta localizar atenciones anteriores y consultar los seguimientos pendientes.
+
+La necesidad principal es poder buscar a una persona, abrir su expediente, consultar lo que ya se registró y reutilizar sus datos al documentar una nueva atención o evaluación.
+
+\subsection{Propósito y destinatarios}
+Esta Especificación de Requisitos de Software (ERS) documenta lo que debe hacer el Sistema Web de Gestión Médica Ocupacional, las condiciones que debe cumplir y los criterios con los que se comprobará. La doctora, como tutora laboral, podrá contrastar los requisitos con su trabajo cotidiano. El equipo de prácticas utilizará los requisitos revisados como base para el diseño, el desarrollo y las pruebas.
+
+\subsection{Alcance resumido}
+El sistema reúne tres áreas alrededor del expediente de cada persona: historia clínica y evaluaciones ocupacionales, atención médica diaria, y vigilancia y seguimiento. La sección siguiente detalla las funciones, exclusiones e integraciones condicionadas. Queda por confirmar qué población recibe cada tipo de atención y qué formatos corresponde utilizar al emitir los documentos médicos.
+
+\subsection{Fuentes y estado de la especificación}
+La ERS se apoya en las transcripciones de las conversaciones con la doctora, el contexto maestro del proyecto y los modelos de documentos médicos entregados. Esta edición conserva los identificadores y prioridades propuestos en la versión 0.1, pendiente de aprobación. Los apéndices identifican las fuentes y presentan escenarios de verificación para revisión.
+
+La introducción y el enfoque de trazabilidad toman como referencia la \href{https://github.com/gleiston-guerrero/Asignaturas/blob/main/RequirementsEngineering/2026\%20SPA/Guias_Rubricas_ISR401_SPA2026-2027/Guia_Rubrica_TA-PFC-E3_ERS_Modelos_Trazabilidad.tex}{guía TA-PFC-E3 de Ingeniería de Requerimientos de la UTEQ}, basada en ISO/IEC/IEEE 29148:2018. Este enfoque permite vincular la evidencia de origen con el requisito y, cuando estén disponibles, con el modelo y la prueba de aceptación.
+\section{Alcance del sistema}
+\subsection{Áreas funcionales principales}
+\subsubsection{Área 1. Historia clínica ocupacional}
+Gestionará el registro de pacientes y servidores, la información personal y laboral, las fichas médicas ocupacionales, los antecedentes clínicos, los exámenes y los certificados de aptitud.
+
+\subsubsection{Área 2. Atención médica}
+Permitirá registrar consultas médicas, signos vitales, diagnósticos, tratamientos, recetas, certificados y el historial de atenciones posteriores.
+
+\subsubsection{Área 3. Vigilancia y seguimiento}
+Permitirá registrar seguimientos de casos, controles médicos, alertas, reintegros laborales, recomendaciones ocupacionales, matrices de riesgos y reportes epidemiológicos.
+
+Las tres áreas compartirán información de pacientes, autenticación, permisos y auditoría.
+
+\subsection{Funcionalidades transversales}
+\begin{itemize}
+\item Gestión de usuarios y roles.
+\item Autenticación y control de acceso.
+\item Registro de actividad y trazabilidad.
+\item Almacenamiento seguro de documentos.
+\item Gestión de catálogos de apoyo.
+\item Exportación de documentos y reportes.
+\item Respaldos y recuperación de información.
+\end{itemize}
+\subsection{Funcionalidades excluidas del alcance inicial}
+\begin{itemize}
+\item Módulo de programas de promoción de la salud.
+\item Migración masiva de expedientes históricos en papel.
+\item Módulo especializado de investigación y gestión de accidentes laborales.
+\item Aplicación móvil independiente.
+\item Portal de autoservicio para pacientes.
+\end{itemize}
+El registro de información sobre un accidente dentro de un seguimiento médico general no implica desarrollar el módulo especializado de accidentes laborales.
+
+\subsection{Funcionalidades condicionadas}
+\begin{itemize}
+\item Integración con Registro Civil.
+\item Integración con SGA o Talento Humano.
+\item Envío directo de informes a correos institucionales.
+\item Consulta automática de información laboral externa.
+\end{itemize}
+Estas funcionalidades dependen de autorización institucional, disponibilidad técnica y validación. La primera versión deberá poder funcionar sin depender obligatoriamente de tales integraciones.
+
+\section{Usuarios y actores}
+\subsection{Médico ocupacional}
+Usuario responsable de registrar, consultar y gestionar información clínica, realizar atenciones médicas, emitir documentos y efectuar seguimientos.
+
+\subsection{Administrador del sistema}
+Usuario responsable de gestionar cuentas, roles, configuraciones autorizadas y aspectos técnicos o administrativos. La administración del sistema no otorgará por defecto acceso a información clínica confidencial.
+
+\subsection{Actores externos}
+\begin{itemize}
+\item Talento Humano, posible fuente de información laboral y destinatario de informes.
+\item Sistemas institucionales, posibles fuentes de datos.
+\item Autoridades autorizadas, posibles destinatarias de informes médicos ocupacionales.
+\end{itemize}
+\section{Requisitos funcionales}
+Convención: RF = Requisito funcional. Los siguientes requisitos son candidatos para validación; las prioridades son propuestas y no equivalen a aprobación institucional.
+
+\subsection{Gestión de usuarios y seguridad}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-001 & El sistema deberá permitir iniciar sesión mediante credenciales individuales. & Alta \\
+RF-002 & El sistema deberá permitir cerrar sesión de forma segura. & Alta \\
+RF-003 & El administrador deberá poder registrar usuarios y asignarles roles autorizados. & Alta \\
+RF-004 & El administrador deberá poder activar y desactivar cuentas sin eliminar el historial asociado. & Alta \\
+RF-005 & El sistema deberá restringir el acceso a funciones e información según permisos. & Alta \\
+RF-006 & El sistema deberá registrar la identidad del usuario responsable de cada operación clínica. & Alta \\
+RF-007 & El sistema deberá conservar registros de auditoría de accesos y cambios relevantes. & Alta \\
+\end{longtable}
+\subsection{Gestión de pacientes e historia clínica ocupacional}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-008 & Registrar pacientes o servidores con datos personales y laborales. & Alta \\
+RF-009 & Buscar pacientes por cédula, nombres o apellidos. & Alta \\
+RF-010 & Evitar registros duplicados de una misma persona. & Alta \\
+RF-011 & Mostrar la información general y el historial clínico del paciente seleccionado. & Alta \\
+RF-012 & Registrar la ficha médica ocupacional inicial según los formatos oficiales aplicables. & Alta \\
+RF-013 & Al completar nuevos documentos, reutilizar los datos existentes del paciente. & Alta \\
+RF-014 & Registrar antecedentes personales, familiares y ocupacionales. & Alta \\
+RF-015 & Registrar signos vitales, examen físico y otros campos de la ficha ocupacional. & Alta \\
+RF-016 & Registrar exámenes médicos y adjuntar documentos o imágenes. & Alta \\
+RF-017 & Permitir seleccionar diagnósticos mediante un catálogo CIE-10. & Alta \\
+RF-018 & Generar el certificado de aptitud ocupacional correspondiente a la evaluación. & Alta \\
+RF-019 & Permitir consultar evaluaciones anteriores sin duplicar innecesariamente la información básica. & Alta \\
+RF-020 & Registrar los tipos de evaluaciones ocupacionales requeridos, sujetos a validación de sus formularios y periodicidad. & Alta \\
+RF-021 & Conservar los datos del profesional que realizó y emitió cada registro médico. & Alta \\
+\end{longtable}
+\subsection{Atención médica diaria}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-022 & Registrar una atención médica asociada a un paciente existente. & Alta \\
+RF-023 & Registrar signos vitales en cada atención. & Alta \\
+RF-024 & Registrar motivo de consulta, enfermedad actual y evolución médica. & Alta \\
+RF-025 & Registrar diagnósticos utilizando el catálogo CIE-10. & Alta \\
+RF-026 & Registrar tratamientos y recomendaciones médicas. & Alta \\
+RF-027 & Permitir seleccionar medicamentos desde un catálogo actualizable. & Alta \\
+RF-028 & Generar una receta médica con la información correspondiente a la atención. & Alta \\
+RF-029 & Generar certificados médicos utilizando datos previamente registrados. & Alta \\
+RF-030 & Consultar el historial cronológico de atenciones, diagnósticos y tratamientos. & Alta \\
+RF-031 & Mantener vinculadas las recetas y los certificados a la atención que los originó. & Alta \\
+\end{longtable}
+\subsection{Vigilancia y seguimiento médico}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-032 & Registrar casos que requieran seguimiento médico ocupacional. & Alta \\
+RF-033 & Registrar motivos, antecedentes, evaluaciones, diagnósticos y recomendaciones de seguimiento. & Alta \\
+RF-034 & Programar controles médicos posteriores con una fecha establecida. & Alta \\
+RF-035 & Mostrar alertas de controles pendientes y vencidos. & Alta \\
+RF-036 & Registrar el resultado y evolución de cada seguimiento. & Alta \\
+RF-037 & Registrar información relacionada con reintegros y adaptaciones laborales. & Alta \\
+RF-038 & Generar informes médicos ocupacionales relacionados con seguimientos. & Alta \\
+RF-039 & Mantener los informes asociados al expediente del paciente. & Alta \\
+\end{longtable}
+\subsection{Matriz de riesgos laborales}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-040 & Registrar puestos de trabajo y factores de riesgo asociados. & Media \\
+RF-041 & Relacionar a cada servidor con su puesto de trabajo. & Media \\
+RF-042 & Registrar peligros, niveles de riesgo y medidas de control. & Media \\
+RF-043 & Permitir consultar la matriz de riesgos de un servidor autorizado. & Media \\
+RF-044 & Permitir actualizar la evaluación de riesgos sin perder los registros anteriores. & Media \\
+\end{longtable}
+\subsection{Vigilancia epidemiológica y reportes}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Prioridad} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-045 & Generar estadísticas de atenciones por periodos. & Media \\
+RF-046 & Mostrar las enfermedades y diagnósticos más frecuentes. & Media \\
+RF-047 & Generar reportes por sexo y tipo de paciente. & Media \\
+RF-048 & Consultar antecedentes y diagnósticos para seguimiento epidemiológico autorizado. & Media \\
+RF-049 & Filtrar reportes por fechas y, cuando los datos lo permitan, por dependencia laboral. & Media \\
+RF-050 & Exportar reportes autorizados a formatos adecuados para su revisión. & Media \\
+\end{longtable}
+\section{Requisitos no funcionales}
+Convención: RNF = Requisito no funcional. Las metas cuantitativas deberán acordarse durante la validación.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Categoría} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Requisito} & \textbf{Categoría} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RNF-001 & El sistema deberá utilizar conexiones cifradas en el entorno institucional. & Seguridad \\
+RNF-002 & Las contraseñas deberán almacenarse mediante mecanismos de hashing seguros. & Seguridad \\
+RNF-003 & Los expedientes médicos solo podrán ser consultados por usuarios autorizados. & Confidencialidad \\
+RNF-004 & Los documentos médicos almacenados deberán contar con controles de acceso. & Seguridad \\
+RNF-005 & Las operaciones sensibles deberán dejar registros de auditoría. & Trazabilidad \\
+RNF-006 & El sistema deberá permitir desactivar cuentas sin perder la autoría histórica. & Integridad \\
+RNF-007 & La aplicación deberá organizarse en módulos con responsabilidades diferenciadas. & Mantenibilidad \\
+RNF-008 & La incorporación de nuevas funcionalidades no deberá exigir reconstruir todo el sistema. & Extensibilidad \\
+RNF-009 & Se deberán contemplar mecanismos de respaldo y recuperación de datos. & Disponibilidad \\
+RNF-010 & Los formularios deberán presentar validaciones y mensajes de error comprensibles. & Usabilidad \\
+RNF-011 & La interfaz deberá funcionar en navegadores modernos de escritorio. & Compatibilidad \\
+RNF-012 & Los documentos generados deberán conservar la información y el formato aprobados. & Calidad \\
+RNF-013 & La aplicación deberá separar la configuración del código fuente. & Desplegabilidad \\
+RNF-014 & Deberán establecerse procedimientos para corregir registros médicos sin ocultar su trazabilidad. & Integridad \\
+RNF-015 & El sistema deberá facilitar pruebas automatizadas de sus procesos principales. & Calidad \\
+RNF-016 & Los tiempos de respuesta y la capacidad concurrente deberán medirse y validarse antes del despliegue. & Rendimiento \\
+\end{longtable}
+\section{Reglas de negocio}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.76\linewidth}@{}}
+\toprule
+\textbf{Código} & \textbf{Regla propuesta} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código} & \textbf{Regla propuesta} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RN-001 & Un paciente podrá tener múltiples atenciones, evaluaciones e informes asociados a un expediente. \\
+RN-002 & Cada atención médica deberá identificar al profesional responsable. \\
+RN-003 & La desactivación de un usuario no eliminará los registros históricos realizados por él. \\
+RN-004 & Los usuarios sin permisos clínicos no podrán consultar información médica confidencial. \\
+RN-005 & Una receta o certificado deberá asociarse a su paciente, profesional y atención o evaluación correspondiente. \\
+RN-006 & Las fechas de controles médicos serán establecidas por el profesional autorizado. \\
+RN-007 & Los catálogos de diagnósticos y medicamentos podrán utilizarse como apoyo, pero no sustituirán el criterio médico. \\
+RN-008 & Los formularios oficiales deberán conservar los datos exigidos por la normativa aplicable. \\
+RN-009 & Las correcciones de información clínica deberán conservar su trazabilidad. \\
+RN-010 & Los informes compartidos con otras áreas deberán respetar las autorizaciones y los datos mínimos necesarios. \\
+\end{longtable}
+\section{Datos principales del sistema}
+Entidades conceptuales identificadas:
+
+\begin{itemize}
+\item Usuario; rol y permiso; paciente o servidor; información laboral; puesto de trabajo.
+\item Expediente clínico; evaluación ocupacional; atención médica; antecedente clínico; diagnóstico.
+\item Medicamento; tratamiento; examen médico; documento adjunto; receta; certificado.
+\item Seguimiento; alerta; informe ocupacional; factor y evaluación de riesgo; registro de auditoría.
+\end{itemize}
+Esta relación de entidades no constituye todavía el diseño final de tablas de PostgreSQL. Las cardinalidades, claves y reglas de integridad se definirán en el modelo de datos.
+
+\section{Restricciones y dependencias}
+\subsection{Restricciones del proyecto}
+\begin{itemize}
+\item El sistema se desarrollará como una aplicación web.
+\item La primera versión será construida por tres estudiantes.
+\item El alcance deberá ajustarse a las horas de prácticas disponibles y al plan aprobado.
+\item Los formularios médicos se revisarán con la tutora laboral.
+\item La información clínica se manejará con controles de confidencialidad.
+\item Los datos reales no deberán utilizarse libremente en entornos de desarrollo o pruebas.
+\end{itemize}
+\subsection{Tecnologías propuestas}
+\begin{itemize}
+\item Python y Django.
+\item PostgreSQL.
+\item HTML, CSS, Bootstrap y JavaScript.
+\item WeasyPrint para generación de PDF.
+\item Git y GitHub para control de versiones.
+\item Arquitectura de monolito modular.
+\end{itemize}
+Se trata de una propuesta técnica sujeta a validación y posterior registro de decisiones arquitectónicas.
+
+\subsection{Dependencias externas}
+\begin{itemize}
+\item Disponibilidad de formularios oficiales.
+\item Acceso a catálogos de diagnósticos y medicamentos apropiados.
+\item Autorización para cualquier integración institucional.
+\item Definición de infraestructura y política de almacenamiento.
+\item Validación funcional por parte de la tutora laboral.
+\end{itemize}
+\section{Alcance propuesto del MVP}
+Se propone construir primero una versión mínima funcional que incluya:
+
+\begin{itemize}
+\item Usuarios, roles y auditoría básica.
+\item Registro y búsqueda de pacientes.
+\item Expediente e historia clínica ocupacional inicial.
+\item Atención médica diaria y consulta de historial.
+\item Diagnósticos y tratamientos.
+\item Generación de recetas y certificados.
+\item Seguimiento médico con alertas.
+\item Almacenamiento seguro de exámenes y documentos.
+\end{itemize}
+La matriz de riesgos y los reportes epidemiológicos forman parte del alcance funcional solicitado, pero su profundidad y calendario de implementación deberán ajustarse a la capacidad real del equipo y validarse con la tutora.
+
+\section{Criterios generales de aceptación}
+La primera versión será candidata a aceptación cuando:
+
+\begin{itemize}
+\item El médico pueda registrar y localizar a un paciente sin generar duplicados.
+\item Cada paciente disponga de un historial clínico consultable.
+\item El médico pueda registrar una atención completa.
+\item Las recetas y certificados puedan generarse con los datos correctos.
+\item Se pueda programar y consultar al menos un seguimiento médico.
+\item Las operaciones mantengan la identificación del usuario responsable.
+\item La desactivación de un empleado no elimine sus atenciones históricas.
+\item Los usuarios sin autorización no puedan consultar información clínica.
+\item Los formularios, procesos y documentos implementados sean revisados por la tutora laboral.
+\item Las pruebas funcionales y de seguridad previstas sean satisfactorias.
+\end{itemize}
+La aceptación definitiva requerirá criterios específicos, medibles y verificables para cada requisito aprobado.
+
+\section{Aspectos pendientes de validación}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Tema} & \textbf{Decisión pendiente} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Tema} & \textbf{Decisión pendiente} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+PV-001 & Ficha periódica & Determinar qué debe conservarse como evaluación periódica oficial y qué puede registrarse como atención posterior. \\
+PV-002 & Formatos médicos & Obtener y aprobar los modelos definitivos de FEMO, recetas y certificados. \\
+PV-003 & Integraciones & Confirmar si existen mecanismos autorizados de consulta a SGA, Talento Humano o Registro Civil. \\
+PV-004 & Catálogos & Definir fuentes y mantenimiento de los catálogos de diagnósticos y medicamentos. \\
+PV-005 & Matriz de riesgos & Validar la metodología de evaluación y los niveles de riesgo utilizados. \\
+PV-006 & Alertas & Definir si serán avisos dentro del sistema o también notificaciones externas. \\
+PV-007 & Envío de informes & Determinar destinatarios, autorizaciones y mecanismo de envío. \\
+PV-008 & Usuarios & Confirmar quién administrará las cuentas y quiénes podrán acceder a la aplicación. \\
+PV-009 & Datos históricos & Definir si se cargarán registros seleccionados de 2026 para el piloto. \\
+PV-010 & Infraestructura & Establecer servidor, respaldos, almacenamiento, disponibilidad y responsables de operación. \\
+PV-011 & Protección de datos & Validar política de conservación, acceso, rectificación y tratamiento de datos médicos. \\
+PV-012 & Priorización & Aprobar qué funcionalidades estarán terminadas en la primera entrega. \\
+\end{longtable}
+
+\section{Aprobación del documento}
+La revisión del equipo y la aprobación del alcance por la tutora laboral están pendientes.
+
+\begin{description}
+  \item[Representante del equipo] \rule{6cm}{0.4pt}
+  \item[Tutora laboral] \rule{6cm}{0.4pt}
+  \item[Fecha de aprobación] \rule{4cm}{0.4pt}
+\end{description}
+
+\appendix
+\section{Fuentes y precisiones del levantamiento}
+\begin{description}
+  \item[F1] Transcripciones \texttt{audio 1.md}, \texttt{audio 2.md} y \texttt{audio 3.md}. Son evidencia de lo expresado en las conversaciones. El segundo audio termina cortado.
+  \item[F2] Contexto maestro del proyecto. Su apéndice contiene la ERS v0.1, fuente de los requisitos, reglas, prioridades y pendientes reproducidos en esta edición.
+  \item[F3] \texttt{modelo de certificado 1.docx} y \texttt{RECETA Y CERTIFICADO MANUAL.docx}. Modelos de trabajo aportados para validar los documentos emitidos al finalizar una atención. La maqueta es una referencia de diseño.
+\end{description}
+
+La doctora busca reducir la información dispersa y evitar la redigitación de datos. Un trabajador que ya pertenece a la UTEQ puede necesitar su primer expediente digital. La evaluación de ingreso se registra cuando corresponde al evento ocupacional. El certificado médico de una consulta y el certificado de aptitud de una evaluación se validan como documentos distintos. Los exámenes se pueden conservar mediante archivos o fotografías adjuntas. Queda pendiente confirmar qué población recibe consulta diaria y cuál es elegible para una evaluación ocupacional.
+
+\section{Escenarios de verificación propuestos}
+Los escenarios se probarán con datos sintéticos. Su redacción se somete a validación y no cambia las prioridades de la ERS v0.1.
+\begin{description}
+  \item[CA-01 --- RF-008 a RF-011] Al buscar a una persona existente, se encuentra un expediente que conserva sus datos e historial. Si dos personas tienen el mismo nombre, se pueden distinguir mediante los datos autorizados. Si el identificador ya existe, se revisa el registro existente antes de intentar un alta.
+  \item[CA-02 --- RF-008, RF-012 y RF-020] Al registrar por primera vez a un trabajador antiguo, se crea el expediente sin iniciar automáticamente una evaluación de ingreso.
+  \item[CA-03 --- RF-013, RF-018 y RF-028 a RF-031] Una consulta y una evaluación de la misma persona reutilizan la identificación. Cada documento queda asociado al evento que lo originó y usa la plantilla aprobada para ese evento.
+  \item[CA-04 --- RF-016 y RNF-004] Un usuario autorizado puede adjuntar y recuperar una fotografía de examen desde el registro correspondiente. Un usuario sin permiso recibe una denegación de acceso.
+\end{description}
+
+\section{Referencias ISO}
+\begin{itemize}
+  \item \href{https://www.iso.org/standard/72089.html}{ISO/IEC/IEEE 29148:2018}. Referencia de ingeniería de requisitos para documentar fuentes, estado de validación y trazabilidad con criterios verificables.
+  \item \href{https://www.iso.org/standard/78176.html}{ISO/IEC 25010:2023}. Modelo de calidad para especificar y evaluar requisitos de calidad del software.
+  \item \href{https://www.iso.org/standard/84647.html}{ISO 27799:2025}. Referencia para seleccionar controles de seguridad de la información en salud.
+\end{itemize}
+Las normas se emplean como guías de ingeniería. La aprobación de formatos y las decisiones institucionales requieren validación con la UTEQ.
+\end{document}

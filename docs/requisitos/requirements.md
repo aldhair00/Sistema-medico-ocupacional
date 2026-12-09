@@ -1,0 +1,47 @@
+# Requisitos del sistema médico ocupacional de la UTEQ
+
+**Estado** · Borrador de levantamiento, 8 de diciembre de 2026. Revisión con la doctora pendiente.
+
+## Problema y fuentes
+
+La información está dispersa y la doctora vuelve a registrar los mismos datos en distintos procesos. El resultado buscado es encontrar a una persona y consultar su historial desde un expediente común que vincule evaluaciones, consultas, tratamientos, exámenes e informes.
+
+- **F1.** Resumen de las reuniones de prácticas y transcripciones `audio 1.md`, `audio 2.md` y `audio 3.md` aportadas por el usuario. La transcripción del segundo audio termina cortada.
+- **F2.** La ERS v0.1 se encuentra íntegra en el apéndice del documento maestro aportado por el usuario y sigue pendiente de aprobación. Cotejar los identificadores provisionales contra la ERS antes de incorporarlos.
+- **F3.** Los archivos `modelo de certificado 1.docx` y `RECETA Y CERTIFICADO MANUAL.docx` son ejemplos aportados para el levantamiento. Su aporte y las referencias ISO del proyecto se registran en [la ERS en LaTeX](levantamiento-uteq.tex).
+
+## Alcance de referencia
+
+| Área | Necesidad levantada según F1 |
+|---|---|
+| Historia clínica ocupacional | Reutilizar datos personales y laborales, registrar antecedentes y evaluaciones, adjuntar exámenes como archivos o fotos, consultar CIE-10 y emitir el certificado de aptitud. Puede haber receta si se indica tratamiento. |
+| Atención médica diaria | Abrir una consulta desde el expediente, registrar signos vitales, enfermedad actual, diagnóstico y tratamiento, y emitir receta o certificado médico según corresponda. |
+| Vigilancia y seguimiento | Programar controles y alertas, registrar evoluciones e informes, consultar riesgos por puesto y obtener estadísticas de antecedentes y diagnósticos. La doctora redacta la valoración, el pronóstico y las recomendaciones. |
+
+La promoción de salud queda fuera de la primera versión según F1. Las integraciones con Registro Civil, SGA y Talento Humano quedan condicionadas a confirmar disponibilidad, autorización y alcance. El consentimiento se definirá según el proceso y el uso de los datos. El diseño visual definitivo seguirá la identidad de la UTEQ. La maqueta sirve para conversar sobre los flujos. La arquitectura con Django y PostgreSQL sigue como propuesta técnica.
+
+## Primer flujo para validar · Buscar o registrar a la persona y abrir el expediente
+
+Actor inicial propuesto: la doctora. Está pendiente confirmar quién más puede buscar, registrar, corregir o consultar datos. Se propone buscar por cédula o nombre y verificar la identidad antes de abrir o crear. Los identificadores siguientes son provisionales. Los criterios son escenarios de validación con datos ficticios.
+
+| ID provisional | Requisito o propuesta | Fuente y estado | Criterio de aceptación propuesto |
+|---|---|---|---|
+| EXP-01 | Buscar y abrir un expediente existente. | F1 · Necesidad levantada. Campos de búsqueda y permisos por validar. | Si la persona ya está registrada, la doctora selecciona la coincidencia correcta y abre el expediente con los datos guardados. |
+| EXP-02 | Registrar el expediente si la persona todavía no tiene uno. | F1 · Necesidad levantada. Datos mínimos y población por validar. | Al registrar por primera vez en el sistema a una persona con años de trabajo en la UTEQ, se abre su expediente sin generar automáticamente una evaluación de ingreso. |
+| EXP-03 | Resolver coincidencias ambiguas y prevenir expedientes duplicados. | Derivado de F1 · Propuesta, pendiente de validar. | Si dos personas comparten nombre, hay información autorizada para distinguirlas. Si al registrar se detecta un identificador que ya corresponde a una persona, se ofrece revisar el expediente existente. |
+| EXP-04 | Reutilizar la identificación e iniciar el proceso que corresponda desde el expediente. | F1 · Necesidad levantada. Elegibilidad y permisos por validar. | Al iniciar una consulta diaria o una evaluación ocupacional para una persona elegible, el nuevo evento queda vinculado al mismo expediente que sus atenciones anteriores y reutiliza los datos de identificación. |
+
+## Decisiones pendientes
+
+1. **Población y elegibilidad.** Confirmar si la doctora atiende a trabajadores, estudiantes u otros grupos y a quién corresponde una evaluación ocupacional. Esta respuesta determina qué opciones aparecen después de abrir el expediente.
+2. **Identificación y registro.** Confirmar el dato que identifica de forma fiable a cada persona, qué ocurre si falta y cuáles son los campos mínimos. Confirmar quién crea o corrige el expediente y qué roles pueden ver contenido clínico.
+3. **Evaluaciones y consultas.** Aclarar tipos y periodicidad, campos obligatorios, cierre y corrección. Mantener el certificado de aptitud asociado a la evaluación y el certificado médico asociado a la consulta.
+4. **Vigilancia.** Confirmar estados del seguimiento, destinatarios de alertas e informes, catálogo de riesgos y métricas. Distinguir personas únicas, consultas, diagnósticos y antecedentes.
+
+## Registro de avance
+
+| Fecha | Avance | Evidencia y pendiente |
+|---|---|---|
+| 2026-12-08 | Se retomó el levantamiento y se documentó el primer flujo para validar. | F1 y escenarios EXP-01 a EXP-04. Pendientes la confirmación de población, el cotejo con la ERS y la validación con la doctora. |
+
+Este registro respalda la evidencia de prácticas. Las horas se incorporarán a partir del tiempo efectivamente registrado.
