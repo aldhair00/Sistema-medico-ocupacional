@@ -1,1 +1,1 @@
-# Sistema-m-dico-ocupacional
+# Sistema-médico-ocupacional
