@@ -10,6 +10,7 @@ La información está dispersa y la doctora vuelve a registrar los mismos datos 
 - **F2.** La ERS v0.1 se encuentra íntegra en el apéndice del documento maestro aportado por el usuario y sigue pendiente de aprobación. Cotejar los identificadores provisionales contra la ERS antes de incorporarlos.
 - **F3.** Los archivos `modelo de certificado 1.docx` y `RECETA Y CERTIFICADO MANUAL.docx` son ejemplos aportados para el levantamiento. Su aporte y las referencias ISO del proyecto se registran en [la ERS en LaTeX](levantamiento-uteq.tex).
 - **F4.** Aclaración del equipo del 12 de diciembre de 2026. La población de referencia abarca a toda la comunidad universitaria de la UTEQ. Falta precisar los servicios que recibe cada grupo y las excepciones.
+- **F5.** Transcripción privada de la revisión de requisitos y de la maqueta, recibida el 12 de diciembre de 2026. El archivo y su encabezado indican 9 de diciembre de 2027. Confirmar el año antes de fechar la reunión. El texto no identifica a cada interlocutor y el final queda cortado.
 
 ## Alcance de referencia
 
@@ -36,6 +37,24 @@ El [análisis del primer flujo](ficha-inicial.md) relaciona estos escenarios con
 | EXP-03 | Resolver coincidencias ambiguas y prevenir expedientes duplicados. | Derivado de F1 · Propuesta, pendiente de validar. | Si dos personas comparten nombre, hay información autorizada para distinguirlas. Si al registrar se detecta un identificador que ya corresponde a una persona, se ofrece revisar el expediente existente. |
 | EXP-04 | Reutilizar la identificación e iniciar el proceso que corresponda desde el expediente. | F1 · Necesidad levantada. Elegibilidad y permisos por validar. | Al iniciar una consulta diaria o una evaluación ocupacional para una persona elegible, el nuevo evento queda vinculado al mismo expediente que sus atenciones anteriores y reutiliza los datos de identificación. |
 
+## Revisión de la maqueta y los requisitos · F5
+
+Las referencias de línea corresponden a la transcripción recibida. Se registran comentarios sobre la maqueta y propuestas para revisar la [ERS v0.1](levantamiento-uteq.tex). La aprobación del alcance y las prioridades sigue pendiente.
+
+| Tema y líneas de F5 | Evidencia de la entrevista | Implicación para la revisión |
+|---|---|---|
+| Antecedentes y reportes · 7–15 | Se pide prioridad alta para localizar por antecedente a las personas afectadas, contarlas y poder identificarlas. Se mencionan estadísticas mensuales de atenciones. | Revisar la prioridad media de RF-048 y distinguir el recuento de personas del total de atenciones de RF-045. Confirmar por separado los permisos de consulta nominal y exportación de RF-050. |
+| Evaluación previa al ingreso · 25–49 y 93–119 | Se desea recuperar datos mediante la cédula. Quien llega para la evaluación de ingreso puede aún no constar en los registros institucionales. | Ampliar EXP-02 y RF-008 para contemplar este caso. Confirmar datos mínimos y fuente alternativa. El acceso al SGA, Registro Civil o Talento Humano y la carga desde Excel siguen como opciones por evaluar en PV-003 y PV-009. |
+| Salida de un servidor · 51–59 | Se necesita conocer el número exacto de servidores activos y reflejar las salidas. | Proponer que se registre el fin del vínculo laboral conservando el expediente. RF-004 se refiere a cuentas de acceso. Falta definir quién confirma las altas y bajas, su fecha efectiva y el tratamiento de reingresos y vínculos simultáneos. |
+| Seguimiento e informes · 3–7 y 63 | Se revisan controles, alertas, reintegros y generación de informes a partir de información existente. | Mantener la distinción de F1 entre datos reutilizables y valoración redactada por la médica. Precisar cómo se revisa, guarda e imprime el informe de RF-038 y RF-039. |
+| Recetas y certificados · 3 y 65–79 | Se distingue el certificado de aptitud del certificado de consulta. Se cuestiona el formato de la receta y se pide simplificarlo. | Solicitar la plantilla vigente y confirmar sus campos obligatorios antes de modificar RF-028 o dar por resuelto PV-002. |
+
+### Casos propuestos para la próxima validación
+
+1. **Ingreso pendiente.** Una persona acude a evaluación antes de constar en el SGA. Con la identificación acordada puede registrarse la evaluación sin sumarla al personal activo. Si después se incorpora, se reutiliza su expediente.
+2. **Fin del vínculo.** Si dos personas están activas y termina el único vínculo laboral de una, el recuento posterior es uno. El personal clínico autorizado puede recuperar las atenciones previas de ambas.
+3. **Consulta por antecedente.** Una persona con el antecedente buscado registra tres consultas en el mes. El recuento por antecedente devuelve una persona y el de atenciones devuelve tres. Un perfil autorizado únicamente para estadísticas agregadas no puede consultar ni exportar nombres.
+
 ## Decisiones pendientes
 
 1. **Servicios por grupo.** Confirmar qué grupos reciben consulta diaria, evaluación ocupacional y seguimiento. Aclarar cómo se atiende a quien estudia y trabaja en la UTEQ sin duplicar su expediente.
@@ -49,6 +68,7 @@ El [análisis del primer flujo](ficha-inicial.md) relaciona estos escenarios con
 |---|---|---|
 | 2026-12-08 | Se retomó el levantamiento y se documentó el primer flujo para validar. | F1 y escenarios EXP-01 a EXP-04. Pendientes la confirmación de población, el cotejo con la ERS y la validación con la doctora. |
 | 2026-12-12 | Se cotejaron EXP-01 a EXP-04 con la ERS y las transcripciones. Se separó la apertura del expediente de la evaluación de ingreso. | [Primer flujo](ficha-inicial.md) y [glosario](../../GLOSSARY.md). Pendientes los acuerdos sobre población, identificación, campos mínimos, perfiles y lugares de acceso. |
+| 2026-12-12 | Se contrastó F5 con el primer flujo y la ERS v0.1. | Pendientes la fecha de la entrevista, las reglas de vigencia laboral, la prioridad de RF-048 y las plantillas definitivas. |
 
 Este registro respalda la evidencia de prácticas. Las horas se incorporarán a partir del tiempo efectivamente registrado.
 
