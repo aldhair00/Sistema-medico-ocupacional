@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="938" viewBox="0 0 1200 938" role="img" aria-labelledby="t d" font-family="Arial, sans-serif" font-size="18" stroke="#000" stroke-width="1.6" fill="white">
+<title id="t">pkg   Organización funcional del sistema</title><desc id="d">Dependencias propuestas entre ocho paquetes de gestión médica ocupacional.</desc>
+<rect x="0" y="0" width="1200" height="938" stroke="none"/>
+<rect x="14" y="14" width="1172" height="875" rx="0"/>
+<path d="M14 52H455L470 37V14" fill="none"/>
+<text x="29" y="40" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="start">pkg   Organización funcional del sistema</text>
+<text x="16" y="921" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">UTEQ   /   Sistema de Gestión Médica Ocupacional</text>
+<text x="1184" y="921" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="end">Borrador para revisión   ·   12 de diciembre de 2026</text>
+<rect x="47" y="93" width="185" height="34" rx="0"/>
+<text x="139" y="116" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Gestión clínica</text>
+<rect x="47" y="127" width="1106" height="493" rx="0"/>
+<rect x="85" y="168" width="79" height="19" rx="0"/>
+<rect x="85" y="187" width="280" height="80" rx="0"/>
+<text x="225" y="221.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Reportes</text>
+<text x="225" y="247.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-045 a RF-050</text>
+<rect x="85" y="336" width="79" height="19" rx="0"/>
+<rect x="85" y="355" width="280" height="80" rx="0"/>
+<text x="225" y="389.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Atenciones médicas</text>
+<text x="225" y="415.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-022 a RF-031</text>
+<rect x="448" y="336" width="79" height="19" rx="0"/>
+<rect x="448" y="355" width="304" height="80" rx="0"/>
+<text x="600" y="389.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Historia clínica ocupacional</text>
+<text x="600" y="415.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-012 a RF-021</text>
+<rect x="835" y="336" width="79" height="19" rx="0"/>
+<rect x="835" y="355" width="280" height="80" rx="0"/>
+<text x="975" y="389.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Vigilancia y seguimiento</text>
+<text x="975" y="415.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-032 a RF-039</text>
+<rect x="448" y="493" width="79" height="19" rx="0"/>
+<rect x="448" y="512" width="304" height="80" rx="0"/>
+<text x="600" y="546.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Pacientes y expediente</text>
+<text x="600" y="572.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-008 a RF-011</text>
+<rect x="835" y="493" width="79" height="19" rx="0"/>
+<rect x="835" y="512" width="280" height="80" rx="0"/>
+<text x="975" y="546.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Riesgos por puesto</text>
+<text x="975" y="572.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-040 a RF-044</text>
+<path d="M225 267 L225 336" fill="none" stroke-dasharray="9 6"/>
+<path d="M218 322 L225 336 L232 322" fill="none"/>
+<path d="M365 226 L599 226 L599 355" fill="none" stroke-dasharray="9 6"/>
+<path d="M592 341 L599 355 L606 341" fill="none"/>
+<path d="M225 435 L225 552 L448 552" fill="none" stroke-dasharray="9 6"/>
+<path d="M434 559 L448 552 L434 545" fill="none"/>
+<path d="M835 398 L752 398" fill="none" stroke-dasharray="9 6"/>
+<path d="M766 391 L752 398 L766 405" fill="none"/>
+<path d="M599 435 L599 512" fill="none" stroke-dasharray="9 6"/>
+<path d="M592 498 L599 512 L606 498" fill="none"/>
+<path d="M835 552 L752 552" fill="none" stroke-dasharray="9 6"/>
+<path d="M766 545 L752 552 L766 559" fill="none"/>
+<path d="M975 435 L975 512" fill="none" stroke-dasharray="9 6"/>
+<path d="M968 498 L975 512 L982 498" fill="none"/>
+<path d="M751 159h345l18 18v101h-363Z M1096 159v18h18" fill="white"/>
+<text x="932.5" y="194.78" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="middle">La misma persona puede estudiar</text>
+<text x="932.5" y="215.78" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="middle">y trabajar en la UTEQ. Ambos vínculos</text>
+<text x="932.5" y="236.78" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="middle">deben poder referirse a un único</text>
+<text x="932.5" y="257.78" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="middle">expediente. Propuesta por validar.</text>
+<rect x="175" y="698" width="79" height="19" rx="0"/>
+<rect x="175" y="717" width="342" height="82" rx="0"/>
+<text x="346" y="752.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Usuarios y permisos</text>
+<text x="346" y="778.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-001 a RF-005</text>
+<rect x="683" y="698" width="79" height="19" rx="0"/>
+<rect x="683" y="717" width="342" height="82" rx="0"/>
+<text x="854" y="752.46" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="middle">Auditoría</text>
+<text x="854" y="778.44" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="middle">RF-006 y RF-007</text>
+<path d="M346 620 L346 717" fill="none" stroke-dasharray="9 6"/>
+<path d="M339 703 L346 717 L353 703" fill="none"/>
+<path d="M854 620 L854 717" fill="none" stroke-dasharray="9 6"/>
+<path d="M847 703 L854 717 L861 703" fill="none"/>
+<text x="362" y="678" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">«use»</text>
+<text x="870" y="678" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">«use»</text>
+<path d="M53 852 L126 852" fill="none" stroke-dasharray="9 6"/>
+<path d="M112 859 L126 852 L112 845" fill="none"/>
+<text x="142" y="858" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="start">Dependencia propuesta. La flecha apunta al paquete que aporta la información o la función.</text>
+</svg>
