@@ -147,7 +147,7 @@ RF-007 & El sistema deberá conservar registros de auditoría de accesos y cambi
 \endhead
 \bottomrule
 \endlastfoot
-RF-008 & Permitir que un usuario autorizado registre manualmente a una persona sin expediente con su documento de identificación, sus datos personales y los laborales que correspondan. El registro podrá completarse sin consultar sistemas externos y quedará disponible para evaluaciones posteriores. & Alta \\
+RF-008 & Permitir que un usuario autorizado abra manualmente un expediente con estos datos mínimos: tipo y número de documento de identificación, nombres y apellidos tal como constan en el documento presentado. Los datos laborales podrán completarse al preparar la evaluación ocupacional. La apertura del expediente podrá completarse sin consultar sistemas externos. & Alta \\
 RF-009 & Buscar pacientes por cédula, nombres o apellidos. & Alta \\
 RF-010 & Evitar registros duplicados de una misma persona. & Alta \\
 RF-011 & Mostrar la información general y el historial clínico del paciente seleccionado. & Alta \\
@@ -421,7 +421,7 @@ Los escenarios se probarán con datos sintéticos. Su redacción se somete a val
   \item[CA-02 --- RF-008, RF-012 y RF-020] Al registrar por primera vez a un trabajador antiguo, se crea el expediente sin iniciar automáticamente una evaluación de ingreso.
   \item[CA-03 --- RF-013, RF-018 y RF-028 a RF-031] Una consulta y una evaluación de la misma persona reutilizan la identificación. Cada documento queda asociado al evento que lo originó y usa la plantilla aprobada para ese evento.
   \item[CA-04 --- RF-016 y RNF-004] Un usuario autorizado puede adjuntar y recuperar una fotografía de examen desde el registro correspondiente. Un usuario sin permiso recibe una denegación de acceso.
-  \item[CA-05 --- RF-008 a RF-011] Una persona acude a una evaluación de ingreso, carece de expediente y todavía no figura en el SGA. Con las integraciones externas deshabilitadas, un usuario autorizado registra manualmente su documento y los datos personales y laborales aplicables. Al buscarla de nuevo por su documento, aparece un único expediente con los datos guardados.
+  \item[CA-05 --- RF-008 a RF-011] Una persona acude a una evaluación de ingreso, carece de expediente y todavía no figura en el SGA. Con las integraciones externas deshabilitadas, un usuario autorizado guarda solo el tipo y número de documento y los nombres y apellidos tal como constan en el documento presentado. Al buscarla de nuevo por su documento, aparece un único expediente con los datos guardados. Los datos laborales se pueden completar después al preparar la evaluación.
   \item[CA-06 --- RF-013, RF-019 y RF-020] Una persona tiene un expediente con datos de identificación, un puesto de trabajo registrado y una evaluación inicial. Al abrir su evaluación periódica, el FEMO muestra automáticamente los datos de identificación y el puesto para revisión. Los campos de hallazgos, diagnóstico y aptitud de la nueva evaluación se abren sin copiar los valores de la evaluación inicial. Al registrar la valoración actual, ambas evaluaciones quedan disponibles por separado.
 \end{description}
 
