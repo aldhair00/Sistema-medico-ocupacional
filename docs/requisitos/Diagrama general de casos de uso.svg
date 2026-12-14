@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="1207" viewBox="0 0 1550 1207" role="img" aria-labelledby="titulo descripcion" font-family="Arial, sans-serif" stroke="#111" stroke-width="1.55">
+<title id="titulo">Diagrama general de casos de uso</title><desc id="descripcion">Sistema de Gestión Médica Ocupacional de la UTEQ. Casos de uso de la médica y del administrador, agrupados por área, con notas para el trabajo de Herrera y Zambrano.</desc>
+<rect width="1550" height="1207" fill="white" stroke="none"/>
+<rect x="14" y="14" width="1522" height="1148" fill="#fff"/>
+<path d="M14 53H594L612 35V14" fill="none"/>
+<text x="28" y="39" font-size="20" font-weight="700" text-anchor="start" stroke="none" fill="#111">uc   Diagrama general de casos de uso</text>
+<rect x="238" y="84" width="915" height="1045" fill="#fff"/>
+<text x="252" y="111" font-size="20" font-weight="700" text-anchor="start" stroke="none" fill="#111">Sistema Web de Gestión Médica Ocupacional · UTEQ</text>
+<path d="M238 124H1153" fill="none"/>
+<rect x="579" y="134" width="265" height="21" fill="#fff"/>
+<rect x="276" y="155" width="838" height="72" fill="#fff"/>
+<text x="588" y="150" font-size="15" font-weight="700" text-anchor="start" stroke="none" fill="#111">Acceso</text>
+<rect x="579" y="242" width="265" height="21" fill="#fff"/>
+<rect x="276" y="263" width="838" height="220" fill="#fff"/>
+<text x="588" y="258" font-size="15" font-weight="700" text-anchor="start" stroke="none" fill="#111">Expediente e historia ocupacional</text>
+<rect x="579" y="497" width="265" height="21" fill="#fff"/>
+<rect x="276" y="518" width="838" height="151" fill="#fff"/>
+<text x="588" y="513" font-size="15" font-weight="700" text-anchor="start" stroke="none" fill="#111">Atención médica diaria</text>
+<rect x="579" y="684" width="265" height="21" fill="#fff"/>
+<rect x="276" y="705" width="838" height="197" fill="#fff"/>
+<text x="588" y="700" font-size="15" font-weight="700" text-anchor="start" stroke="none" fill="#111">Vigilancia y seguimiento</text>
+<rect x="579" y="916" width="265" height="21" fill="#fff"/>
+<rect x="276" y="937" width="838" height="167" fill="#fff"/>
+<text x="588" y="932" font-size="15" font-weight="700" text-anchor="start" stroke="none" fill="#111">Riesgos, reportes y administración</text>
+<path d="M100 630 L316 190" fill="none"/>
+<path d="M100 630 L316 296" fill="none"/>
+<path d="M100 630 L316 348" fill="none"/>
+<path d="M100 630 L316 407" fill="none"/>
+<path d="M100 630 L316 454" fill="none"/>
+<path d="M100 630 L316 550" fill="none"/>
+<path d="M100 630 L316 628" fill="none"/>
+<path d="M100 630 L316 738" fill="none"/>
+<path d="M100 630 L316 798" fill="none"/>
+<path d="M100 630 L316 861" fill="none"/>
+<path d="M100 630 L316 970" fill="none"/>
+<path d="M100 630 L316 1035" fill="none"/>
+<path d="M1218 629 L1103 309" fill="none"/>
+<path d="M1218 629 L1103 565" fill="none"/>
+<path d="M1218 629 L1103 631" fill="none"/>
+<path d="M1218 629 L1103 820" fill="none"/>
+<path d="M1340 1037 L1103 1047" fill="none"/>
+<path d="M1336 1011 H1510 V190 H706" fill="none"/>
+<ellipse cx="511" cy="190" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="189" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Iniciar y cerrar sesión</text>
+<text x="511" y="207" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-001 y RF-002</text>
+<ellipse cx="511" cy="296" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="295" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Buscar y abrir expediente</text>
+<text x="511" y="313" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-009 a RF-011</text>
+<ellipse cx="511" cy="348" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="347" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Abrir expediente manualmente</text>
+<text x="511" y="365" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-008 y RF-010</text>
+<ellipse cx="511" cy="407" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="406" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Registrar evaluación ocupacional</text>
+<text x="511" y="424" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-012 a RF-017, RF-020 y RF-021</text>
+<ellipse cx="511" cy="454" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="453" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Emitir certificado ocupacional</text>
+<text x="511" y="471" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-018</text>
+<ellipse cx="511" cy="550" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="549" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Registrar consulta médica</text>
+<text x="511" y="567" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-022 a RF-027</text>
+<ellipse cx="511" cy="628" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="627" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Consultar historial de atenciones</text>
+<text x="511" y="645" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-030</text>
+<ellipse cx="511" cy="738" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="737" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Abrir caso de seguimiento</text>
+<text x="511" y="755" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-032 y RF-033</text>
+<ellipse cx="511" cy="798" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="797" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Programar controles y revisar alertas</text>
+<text x="511" y="815" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-034 y RF-035</text>
+<ellipse cx="511" cy="861" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="860" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Registrar evolución y recomendaciones</text>
+<text x="511" y="878" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-033, RF-036 y RF-037</text>
+<ellipse cx="511" cy="970" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="969" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Gestionar y consultar riesgos por puesto</text>
+<text x="511" y="987" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-040 a RF-044 · Rol por validar</text>
+<ellipse cx="511" cy="1035" rx="195" ry="23" fill="#fff"/>
+<text x="511" y="1034" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Consultar y exportar reportes autorizados</text>
+<text x="511" y="1052" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-045 a RF-050</text>
+<ellipse cx="908" cy="309" rx="195" ry="23" fill="#fff"/>
+<text x="908" y="308" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Consultar evaluaciones anteriores</text>
+<text x="908" y="326" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-019</text>
+<ellipse cx="908" cy="565" rx="195" ry="23" fill="#fff"/>
+<text x="908" y="564" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Emitir receta de la consulta</text>
+<text x="908" y="582" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-028 y RF-031</text>
+<ellipse cx="908" cy="631" rx="195" ry="23" fill="#fff"/>
+<text x="908" y="630" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Emitir certificado de la consulta</text>
+<text x="908" y="648" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-029 y RF-031</text>
+<ellipse cx="908" cy="820" rx="195" ry="23" fill="#fff"/>
+<text x="908" y="819" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Generar informe de seguimiento</text>
+<text x="908" y="837" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-038 y RF-039</text>
+<ellipse cx="908" cy="1047" rx="195" ry="23" fill="#fff"/>
+<text x="908" y="1046" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Administrar cuentas y roles</text>
+<text x="908" y="1064" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-003 a RF-005</text>
+<circle cx="100" cy="581" r="12" fill="white"/>
+<path d="M100 593v43m-23 -32h46m-23 32l-21 30m21 -30l21 30" fill="none"/>
+<text x="100" y="691" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#111">Médica</text>
+<text x="100" y="711" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#111">ocupacional</text>
+<circle cx="1218" cy="580" r="12" fill="white"/>
+<path d="M1218 592v43m-23 -32h46m-23 32l-21 30m21 -30l21 30" fill="none"/>
+<text x="1218" y="690" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#111">Médica</text>
+<text x="1218" y="710" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#111">ocupacional</text>
+<circle cx="1340" cy="988" r="12" fill="white"/>
+<path d="M1340 1000v43m-23 -32h46m-23 32l-21 30m21 -30l21 30" fill="none"/>
+<text x="1340" y="1098" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#111">Administrador</text>
+<text x="1340" y="1118" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#111">del sistema</text>
+<path d="M1185 287h288l17 17v106h-305Z" fill="#fff"/>
+<path d="M1473 287v17h17" fill="none"/>
+<text x="1198" y="310" font-size="16" font-weight="700" text-anchor="start" stroke="none" fill="#111">Herrera · Atención médica diaria</text>
+<text x="1198" y="334" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">RF-022 a RF-031 · Detallar la consulta,</text>
+<text x="1198" y="354" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">qué activa la receta y el certificado,</text>
+<text x="1198" y="374" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">y cómo quedan ligados a la atención.</text>
+<path d="M1185 371 H1160 V520 H1114" fill="none" stroke-dasharray="6 5"/>
+<path d="M1185 780h288l17 17v106h-305Z" fill="#fff"/>
+<path d="M1473 780v17h17" fill="none"/>
+<text x="1198" y="803" font-size="16" font-weight="700" text-anchor="start" stroke="none" fill="#111">Zambrano · Seguimiento</text>
+<text x="1198" y="827" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">RF-032 a RF-039 · Ampliar seguimiento,</text>
+<text x="1198" y="847" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">controles, alertas, evolución</text>
+<text x="1198" y="867" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">y el informe asociado al expediente.</text>
+<path d="M1185 837 H1127 V849 H1114" fill="none" stroke-dasharray="6 5"/>
+<path d="M32 942h167l17 17v123h-184Z" fill="#fff"/>
+<path d="M199 942v17h17" fill="none"/>
+<text x="45" y="965" font-size="16" font-weight="700" text-anchor="start" stroke="none" fill="#111">Transversales</text>
+<text x="45" y="989" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">Permisos clínicos,</text>
+<text x="45" y="1009" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">autoría y auditoría</text>
+<text x="45" y="1029" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">en las operaciones.</text>
+<text x="45" y="1049" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">RF-005 a RF-007</text>
+<text x="32" y="1149" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">ERS v0.1 · RF por caso de uso · Las dos figuras de la médica representan el mismo rol.</text>
+<text x="15" y="1191" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">UTEQ  /  Sistema de Gestión Médica Ocupacional</text>
+<text x="1535" y="1191" font-size="15" font-weight="400" text-anchor="end" stroke="none" fill="#111">Borrador para revisión  ·  13 de diciembre de 2026</text>
+</svg>
