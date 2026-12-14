@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="915" viewBox="0 0 1160 915" role="img" aria-labelledby="titulo descripcion" font-family="Arial, sans-serif" stroke="#111" stroke-width="1.6">
+<title id="titulo">Modelo conceptual de evaluación ocupacional</title><desc id="descripcion">Cinco clases conceptuales con asociaciones y multiplicidades propuestas entre persona, vínculo laboral, expediente, evaluación y certificado.</desc>
+<rect width="1160" height="915" fill="white" stroke="none"/>
+<rect x="14" y="14" width="1132" height="859" rx="0" fill="#fff"/>
+<path d="M14 54H608L624 38V14" fill="none" />
+<text x="29" y="41" stroke="none" fill="#111" text-anchor="start" font-size="20" font-weight="700">class   Modelo conceptual de evaluación ocupacional</text>
+<text x="15" y="900" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">UTEQ  /  Sistema de Gestión Médica Ocupacional</text>
+<text x="1145" y="900" stroke="none" fill="#111" text-anchor="end" font-size="15" font-weight="400">Borrador para revisión  ·  13 de diciembre de 2026</text>
+<rect x="50" y="124" width="314" height="135" rx="0" fill="#fff"/>
+<text x="207" y="152" stroke="none" fill="#111" text-anchor="middle" font-size="20" font-weight="700">Persona</text>
+<path d="M50 168h314" fill="none" />
+<text x="64" y="192" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Tipo y número de documento</text>
+<text x="64" y="215" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Nombres y apellidos</text>
+<rect x="646" y="112" width="404" height="160" rx="0" fill="#fff"/>
+<text x="848" y="140" stroke="none" fill="#111" text-anchor="middle" font-size="20" font-weight="700">Vínculo laboral</text>
+<path d="M646 156h404" fill="none" />
+<text x="660" y="180" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Puesto de trabajo</text>
+<text x="660" y="203" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Inicio previsto o efectivo</text>
+<text x="660" y="226" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Fecha de salida, si corresponde</text>
+<rect x="50" y="355" width="314" height="129" rx="0" fill="#fff"/>
+<text x="207" y="383" stroke="none" fill="#111" text-anchor="middle" font-size="20" font-weight="700">Expediente clínico</text>
+<path d="M50 399h314" fill="none" />
+<text x="64" y="423" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Historial de la persona</text>
+<text x="64" y="446" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Fecha de apertura</text>
+<rect x="646" y="350" width="404" height="165" rx="0" fill="#fff"/>
+<text x="848" y="378" stroke="none" fill="#111" text-anchor="middle" font-size="20" font-weight="700">Evaluación ocupacional</text>
+<path d="M646 394h404" fill="none" />
+<text x="660" y="418" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Tipo y fecha de evaluación</text>
+<text x="660" y="441" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Hallazgos, diagnóstico y aptitud</text>
+<text x="660" y="464" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Estado de la evaluación</text>
+<text x="660" y="487" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Puesto evaluado en esa fecha</text>
+<rect x="646" y="680" width="404" height="138" rx="0" fill="#fff"/>
+<text x="848" y="708" stroke="none" fill="#111" text-anchor="middle" font-size="20" font-weight="700">Certificado ocupacional</text>
+<path d="M646 724h404" fill="none" />
+<text x="660" y="748" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Fecha de emisión</text>
+<text x="660" y="771" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">Aptitud y recomendaciones aplicables</text>
+<path d="M364 192 L646 192" fill="none" />
+<text x="377" y="182" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">1</text>
+<text x="633" y="182" stroke="none" fill="#111" text-anchor="end" font-size="17" font-weight="400">0..*</text>
+<text x="503" y="219" stroke="none" fill="#111" text-anchor="middle" font-size="16" font-weight="400">se vincula mediante</text>
+<path d="M207 259 L207 355" fill="none" />
+<text x="219" y="283" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">1</text>
+<text x="219" y="341" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">0..1</text>
+<text x="187" y="311" stroke="none" fill="#111" text-anchor="end" font-size="16" font-weight="400">tiene</text>
+<path d="M364 419 L646 419" fill="none" />
+<text x="377" y="409" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">1</text>
+<text x="633" y="409" stroke="none" fill="#111" text-anchor="end" font-size="17" font-weight="400">0..*</text>
+<text x="504" y="445" stroke="none" fill="#111" text-anchor="middle" font-size="16" font-weight="400">conserva</text>
+<path d="M848 272 L848 350" fill="none" />
+<text x="864" y="292" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">0..1</text>
+<text x="864" y="337" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">0..*</text>
+<text x="827" y="320" stroke="none" fill="#111" text-anchor="end" font-size="16" font-weight="400">da contexto a</text>
+<path d="M848 515 L848 680" fill="none" />
+<text x="863" y="540" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">1</text>
+<text x="863" y="663" stroke="none" fill="#111" text-anchor="start" font-size="17" font-weight="400">0..1</text>
+<text x="830" y="598" stroke="none" fill="#111" text-anchor="end" font-size="16" font-weight="400">origina</text>
+<path d="M50 540h461l15 15v69h-476Z" fill="#fff" />
+<path d="M511 540v15h15" fill="none" />
+<text x="63" y="565" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">Un vínculo puede finalizar sin cerrar el expediente.</text>
+<text x="63" y="586" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">Ante un reingreso se propone reutilizar el mismo</text>
+<text x="63" y="607" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">expediente y registrar el nuevo vínculo.</text>
+<path d="M207 484V540" fill="none" stroke-dasharray="7 4"/>
+<path d="M50 671h461l15 15v110h-476Z" fill="#fff" />
+<path d="M511 671v15h15" fill="none" />
+<text x="63" y="696" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">La asociación con el vínculo es opcional en el modelo</text>
+<text x="63" y="717" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">general para admitir el ingreso previo al alta laboral.</text>
+<text x="63" y="738" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">Si se asocia, el vínculo pertenece a la misma persona.</text>
+<text x="63" y="759" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">En la periódica se confirma el puesto que se evalúa.</text>
+<text x="63" y="780" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">Vínculos simultáneos y reemisiones quedan por validar.</text>
+<path d="M917 550h197l15 15v53h-212Z" fill="#fff" />
+<path d="M1114 550v15h15" fill="none" />
+<text x="930" y="575" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">El certificado se genera</text>
+<text x="930" y="596" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">tras cerrar la evaluación.</text>
+<path d="M848 579H917" fill="none" stroke-dasharray="7 4"/>
+<text x="35" y="861" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">ERS v0.1  /  RF-008, RF-010, RF-012, RF-013, RF-018 a RF-020, RN-005 y CA-06</text>
+</svg>

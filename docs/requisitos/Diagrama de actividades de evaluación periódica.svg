@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1306" viewBox="0 0 1100 1306" role="img" aria-labelledby="titulo descripcion" font-family="Arial, sans-serif" stroke="#111" stroke-width="1.6">
+<title id="titulo">Evaluación ocupacional periódica</title><desc id="descripcion">Diagrama de actividades con carriles de la médica y el sistema. Permite consultar el historial, guardar borrador, corregir datos, cerrar y generar el certificado.</desc>
+<rect width="1100" height="1306" fill="white" stroke="none"/>
+<rect x="14" y="14" width="1072" height="1250" rx="0" fill="#fff"/>
+<path d="M14 54H608L624 38V14" fill="none" />
+<text x="29" y="41" stroke="none" fill="#111" text-anchor="start" font-size="20" font-weight="700">act   Evaluación ocupacional periódica</text>
+<text x="15" y="1291" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">UTEQ  /  Sistema de Gestión Médica Ocupacional</text>
+<text x="1085" y="1291" stroke="none" fill="#111" text-anchor="end" font-size="15" font-weight="400">Borrador para revisión  ·  13 de diciembre de 2026</text>
+<path d="M14 92H1086 M550 54V1216" fill="none" />
+<text x="278" y="79" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="700">Médica ocupacional</text>
+<text x="816" y="79" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="700">Sistema</text>
+<circle cx="298" cy="116" r="8" fill="#111"/>
+<path d="M298 124 L298 143" fill="none" />
+<path d="M293 132 L298 143 L303 132" fill="none" />
+<rect x="140" y="143" width="316" height="55" rx="13" fill="#fff"/>
+<text x="298" y="164.5" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Abrir expediente autorizado</text>
+<text x="298" y="188.5" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">e iniciar evaluación periódica</text>
+<path d="M298 198 L298 221 L800 221 L800 248" fill="none" />
+<path d="M795 237 L800 248 L805 237" fill="none" />
+<rect x="613" y="248" width="374" height="62" rx="13" fill="#fff"/>
+<text x="800" y="273" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Precargar identificación y puesto</text>
+<text x="800" y="297" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Mostrar historial en solo consulta</text>
+<path d="M800 310 L800 333 L298 333 L298 359" fill="none" />
+<path d="M293 348 L298 359 L303 348" fill="none" />
+<rect x="125" y="359" width="346" height="62" rx="13" fill="#fff"/>
+<text x="298" y="384" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Confirmar el puesto y consultar</text>
+<text x="298" y="408" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">evaluaciones anteriores si hace falta</text>
+<path d="M298 421 L298 445" fill="none" />
+<path d="M293 434 L298 445 L303 434" fill="none" />
+<path d="M298 445l22 15 -22 15 -22 -15Z" fill="#fff" />
+<path d="M298 475 L298 502" fill="none" />
+<path d="M293 491 L298 502 L303 491" fill="none" />
+<rect x="114" y="502" width="368" height="62" rx="13" fill="#fff"/>
+<text x="298" y="527" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Registrar hallazgos, diagnóstico,</text>
+<text x="298" y="551" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">aptitud y recomendaciones actuales</text>
+<path d="M298 564 L298 585" fill="none" />
+<path d="M293 574 L298 585 L303 574" fill="none" />
+<path d="M298 585l22 15 -22 15 -22 -15Z" fill="#fff" />
+<path d="M320 600 L800 600 L800 631" fill="none" />
+<path d="M795 620 L800 631 L805 620" fill="none" />
+<text x="455" y="587" stroke="none" fill="#111" text-anchor="middle" font-size="16" font-weight="400">[guardar como borrador]</text>
+<rect x="655" y="631" width="290" height="51" rx="13" fill="#fff"/>
+<text x="800" y="662.5" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Guardar evaluación pendiente</text>
+<path d="M800 682 L800 705" fill="none" />
+<path d="M795 694 L800 705 L805 694" fill="none" />
+<circle cx="800" cy="717" r="12" fill="#fff"/>
+<circle cx="800" cy="717" r="7" fill="#111"/>
+<text x="822" y="722" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">Reanudable desde el expediente</text>
+<path d="M298 615 L298 655" fill="none" />
+<path d="M293 644 L298 655 L303 644" fill="none" />
+<text x="306" y="642" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">[solicitar cierre]</text>
+<rect x="140.5" y="655" width="315" height="51" rx="13" fill="#fff"/>
+<text x="298" y="686.5" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Revisar y solicitar cierre</text>
+<path d="M298 706 L298 763 L800 763 L800 794" fill="none" />
+<path d="M795 783 L800 794 L805 783" fill="none" />
+<rect x="622" y="794" width="356" height="51" rx="13" fill="#fff"/>
+<text x="800" y="825.5" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Comprobar datos aplicables para el cierre</text>
+<path d="M800 845 L800 862" fill="none" />
+<path d="M795 851 L800 862 L805 851" fill="none" />
+<path d="M800 862l22 15 -22 15 -22 -15Z" fill="#fff" />
+<path d="M778 877 L298 877 L298 850" fill="none" />
+<path d="M303 861 L298 850 L293 861" fill="none" />
+<text x="420" y="864" stroke="none" fill="#111" text-anchor="middle" font-size="16" font-weight="400">[faltan datos o ajustes]</text>
+<rect x="133" y="796" width="330" height="54" rx="13" fill="#fff"/>
+<text x="298" y="829" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Revisar los datos pendientes</text>
+<path d="M133 823 L72 823 L72 460 L276 460" fill="none" />
+<path d="M265 465 L276 460 L265 455" fill="none" />
+<path d="M800 892 L800 927" fill="none" />
+<path d="M795 916 L800 927 L805 916" fill="none" />
+<text x="818" y="908" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">[evaluación lista]</text>
+<rect x="642.5" y="927" width="315" height="50" rx="13" fill="#fff"/>
+<text x="800" y="958" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Cerrar evaluación periódica</text>
+<path d="M800 977 L800 996 L298 996 L298 1017" fill="none" />
+<path d="M293 1006 L298 1017 L303 1006" fill="none" />
+<rect x="138.5" y="1017" width="319" height="49" rx="13" fill="#fff"/>
+<text x="298" y="1047.5" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Solicitar el certificado ocupacional</text>
+<path d="M298 1066 L298 1086 L800 1086 L800 1108" fill="none" />
+<path d="M795 1097 L800 1108 L805 1097" fill="none" />
+<rect x="613" y="1108" width="374" height="56" rx="13" fill="#fff"/>
+<text x="800" y="1130" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Generar certificado HCU 081/2025</text>
+<text x="800" y="1154" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">asociado a la evaluación cerrada</text>
+<path d="M800 1164 L800 1180" fill="none" />
+<path d="M795 1169 L800 1180 L805 1169" fill="none" />
+<circle cx="800" cy="1192" r="12" fill="#fff"/>
+<circle cx="800" cy="1192" r="7" fill="#111"/>
+<path d="M95 1101h370l15 15v63h-385Z" fill="#fff" />
+<path d="M465 1101v15h15" fill="none" />
+<text x="108" y="1126" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">La evaluación anterior permanece intacta.</text>
+<text x="108" y="1147" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">La valoración y el certificado corresponden</text>
+<text x="108" y="1168" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">a la evaluación periódica actual.</text>
+<text x="32" y="1249" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">ERS v0.1  /  RF-013, RF-018 a RF-020 y CA-06</text>
+</svg>
