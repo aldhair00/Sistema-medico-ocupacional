@@ -76,3 +76,7 @@ Este registro respalda la evidencia de prácticas. Las horas se incorporarán a 
 
 - [Flujo de búsqueda y apertura](flujo-expediente.svg). Revisa con la médica qué hacer ante homónimos, registros duplicados e interrupciones de la conexión.
 - [Mapa de módulos](../arquitectura/mapa-modulos.svg). Agrupa las responsabilidades propuestas en RF-001 a RF-050. Quedan pendientes la revisión del equipo y las decisiones de arquitectura.
+
+## Fichas de casos de uso
+
+- [Fichas de casos de uso CU-06 a CU-11](Casos%20de%20uso%20de%20Herrera.md). Documentan la atención diaria, el historial, la emisión de documentos, el inicio y cierre de sesión y la administración de cuentas y roles.
