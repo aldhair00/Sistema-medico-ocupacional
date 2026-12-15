@@ -1,50 +1,40 @@
 @startuml
-skinparam shadowing false
 skinparam monochrome true
-title 14 Diagrama de componentes\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+skinparam shadowing false
 skinparam componentStyle uml2
-package "Aplicación web SMOC · monolito modular propuesto" {
- component "Interfaz clínica y administrativa" as UI
- component "Usuarios, roles y sesiones" as U
- component "Pacientes y expediente" as E
- component "Atención médica diaria" as A
- component "Evaluación ocupacional" as O
- component "Vigilancia y seguimiento" as V
- component "Riesgos y reportes" as R
- component "Emisión de documentos" as D
- component "Auditoría" as AU
- interface "IPermisos" as IP
- interface "IExpediente" as IE
- interface "IAtenciones" as IA
- interface "IDocumentos" as ID
- interface "IAuditoría" as IL
- U - IP
- E - IE
- A - IA
- D - ID
- AU - IL
- UI ..> IA : registra consulta
- UI ..> ID : solicita documento
- UI ..> IP : sesión
- A ..> IP : verifica permisos y autoría
- A ..> IE : recupera expediente
- A ..> IL : registra operación
- D ..> IP : verifica acceso
- D ..> IA : obtiene atención fuente
- D ..> IL : audita emisión
- O ..> IE
- V ..> IE
- R ..> IP
+skinparam nodesep 35
+skinparam ranksep 42
+top to bottom direction
+title 14 · Componentes de la atención médica diaria\nSMOC UTEQ · Borrador para revisión
+
+package "Aplicación web SMOC · Django" {
+  component "Interfaz clínica\nFormulario, historial y emisión" as UI
+
+  component "Atención médica diaria\nIAtenciones" as A
+  component "Emisión de documentos\nIDocumentos" as D
+
+  component "Pacientes y expediente\nIExpediente" as E
+  component "Usuarios y permisos\nIPermisos" as P
+  component "Auditoría\nIAuditoría" as L
+
+  UI -down-> A : consulta y guarda
+  UI -down-> D : solicita receta o certificado
+  D -left-> A : lee consulta guardada
+
+  A -down-> E : recupera expediente
+  A -down-> P : verifica acceso y autoría
+  D -down-> P : verifica emisión
+  A -down-> L : registra consulta
+  D -down-> L : registra emisión
+
+  E -[hidden]right-> P
+  P -[hidden]right-> L
 }
-database "PostgreSQL" as DB
-folder "Archivos privados" as F
-A --> DB : ORM
-E --> DB : ORM
-AU --> DB : registra eventos
-D --> DB : metadatos y vínculo al evento
-D --> F : persiste PDF
-legend
-Interfaces lógicas dentro del mismo proceso Django. PDF mediante WeasyPrint propuesto.
-RF-005 a RF-007, RF-022 a RF-031 · RNF-003 a RNF-007
+
+legend bottom
+  IAtenciones e IDocumentos son interfaces internas del monolito.
+  PostgreSQL conserva consultas, vínculos documentales y auditoría.
+  Los PDF se guardan en el almacén privado. WeasyPrint es la librería propuesta.
+  Alcance: CU-06 a CU-09 · RF-005 a RF-007 y RF-022 a RF-031.
 endlegend
 @enduml
