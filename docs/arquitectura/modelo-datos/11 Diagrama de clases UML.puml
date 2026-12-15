@@ -1,0 +1,94 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+title 11 Diagrama de clases UML\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+hide empty members
+skinparam linetype ortho
+class Persona {
+ identificación
+ nombres
+}
+class VinculoLaboral {
+ dependencia
+ puesto
+ fechaInicio
+ fechaFin
+}
+class Expediente {
+ número
+ +consultarHistorial()
+}
+class EvaluacionOcupacional {
+ fecha
+ tipo
+ aptitud
+}
+class CertificadoOcupacional {
+ fechaEmisión
+}
+class AtencionMedica {
+ fecha
+ motivo
+ problemaActual
+ signosVitales
+ +registrar()
+}
+class DiagnosticoCatalogo {
+ códigoCIE10
+ descripción
+}
+class IndicacionTratamiento {
+ indicaciones
+}
+class MedicamentoCatalogo {
+ nombre
+}
+class Receta {
+ fechaEmisión
+}
+class CertificadoMedico {
+ fechaEmisión
+ reposo
+}
+class CasoSeguimiento {
+ +programarControl()
+}
+class ControlMedico {
+ fechaProgramada
+ resultado
+}
+class InformeSeguimiento
+class CuentaUsuario {
+ estado
+ +activar()
+ +desactivar()
+}
+class Rol
+class Permiso
+class RegistroAuditoria {
+ fecha
+ acción
+}
+Persona "1" -- "0..1" Expediente
+Persona "1" -- "0..*" VinculoLaboral
+Expediente "1" -- "0..*" EvaluacionOcupacional
+EvaluacionOcupacional "1" -- "0..*" CertificadoOcupacional
+Expediente "1" -- "0..*" AtencionMedica
+AtencionMedica "0..*" -- "0..*" DiagnosticoCatalogo
+AtencionMedica "1" -- "0..*" IndicacionTratamiento
+IndicacionTratamiento "0..*" -- "0..1" MedicamentoCatalogo
+AtencionMedica "1" -- "0..*" Receta
+AtencionMedica "1" -- "0..*" CertificadoMedico
+CuentaUsuario "1" -- "0..*" AtencionMedica : autoría
+CuentaUsuario "1" -- "0..*" EvaluacionOcupacional : autoría
+Expediente "1" -- "0..*" CasoSeguimiento
+CasoSeguimiento "1" -- "0..*" ControlMedico
+CasoSeguimiento "1" -- "0..*" InformeSeguimiento
+CuentaUsuario "0..*" -- "0..*" Rol
+Rol "0..*" -- "0..*" Permiso
+CuentaUsuario "0..1" -- "0..*" RegistroAuditoria : actor identificado
+legend
+Borrador de diseño. Versiones de documentos, roles y multiplicidades\na revisar con el equipo antes de trasladarlas al modelo de datos.
+RF-001 a RF-039 · RN-001 a RN-009
+endlegend
+@enduml

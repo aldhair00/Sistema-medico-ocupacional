@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+title 19 C4 de contenedores\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+skinparam rectangle {
+ BackgroundColor #E9F2F8
+ BorderColor #204C70
+ FontColor #142C42
+}
+skinparam database {
+ BackgroundColor #E9F2F8
+ BorderColor #204C70
+}
+rectangle "Médica ocupacional\n[Persona]\nAtiende y realiza evaluaciones y seguimientos" as M #D7E9F5
+rectangle "Administrador autorizado\n[Persona]\nGestiona cuentas y roles" as AD #D7E9F5
+rectangle "SMOC UTEQ [Límite del sistema]" as S {
+ rectangle "Aplicación web\n[Contenedor: Django / HTML / Bootstrap]\nGestiona expediente, atención, evaluación,\nseguimiento y documentos" as APP
+ database "Base clínica\n[Almacén: PostgreSQL]\nExpedientes, cuentas, auditoría y metadatos" as DB
+ rectangle "Archivos privados\n[Almacén: tecnología por acordar]\nAdjuntos y documentos clínicos" as F
+}
+rectangle "SGA / Talento Humano / Registro Civil\n[Sistemas externos, integración condicionada]" as EX #EEEEEE
+M --> APP : usa desde navegador [HTTPS]
+AD --> APP : administra cuentas [HTTPS]
+APP --> DB : lee y escribe [ORM / SQL]
+APP --> F : almacena y recupera [acceso privado]
+APP ..> EX : consulta, si se autoriza\n[interfaz por definir]
+legend
+C4 nivel 2 · propuesta a alinear con el diagrama 18.
+Django renderiza la interfaz y usa WeasyPrint como librería interna.
+RF-001 a RF-050 · RNF-007 a RNF-009 y RNF-013 · PV-003 / PV-010
+endlegend
+@enduml

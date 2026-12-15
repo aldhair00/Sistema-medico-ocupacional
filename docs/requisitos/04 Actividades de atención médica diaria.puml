@@ -1,0 +1,54 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+title 04 Actividades de atención médica diaria\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+|Médica ocupacional|
+start
+:Seleccionar expediente y abrir atención;
+|SMOC|
+:Validar sesión y permisos;
+if (¿Acceso autorizado?) then (Sí)
+  :Cargar identidad e historial autorizado;
+else (No)
+  :Denegar acceso y auditar según política;
+  stop
+endif
+|Médica ocupacional|
+:Consultar antecedentes y atenciones previas;
+:Registrar signos vitales, motivo y problema actual;
+:Registrar diagnóstico CIE-10, tratamiento e indicaciones;
+:Solicitar guardar;
+|SMOC|
+while (¿Datos incompletos o inválidos?) is (Sí)
+  :Indicar campos por corregir;
+  |Médica ocupacional|
+  :Corregir y volver a guardar;
+  |SMOC|
+endwhile (No)
+:Guardar atención en el mismo expediente\ncon fecha y profesional responsable;
+if (¿Guardado confirmado?) then (Sí)
+  :Mostrar atención y opciones de documentos;
+else (No)
+  :Informar fallo y permitir reintento;
+  stop
+endif
+|Médica ocupacional|
+if (¿Corresponde receta?) then (Sí)
+  :Solicitar receta;
+  |SMOC|
+  :Generar y vincular receta a la atención\nsi los datos y permisos lo permiten;
+endif
+|Médica ocupacional|
+if (¿Corresponde certificado médico?) then (Sí)
+  :Solicitar certificado médico;
+  |SMOC|
+  :Generar y vincular certificado a la atención\nsi los datos y permisos lo permiten;
+endif
+|SMOC|
+:Mostrar documentos disponibles o\ninformar fallos por documento;
+stop
+legend
+CU-06 a CU-09 · RF-005 a RF-007 y RF-022 a RF-031
+Decisiones independientes: receta, certificado, ambos o ninguno.
+endlegend
+@enduml

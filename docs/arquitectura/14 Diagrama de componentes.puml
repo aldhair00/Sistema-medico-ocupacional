@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+title 14 Diagrama de componentes\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+skinparam componentStyle uml2
+package "Aplicación web SMOC · monolito modular propuesto" {
+ component "Interfaz clínica y administrativa" as UI
+ component "Usuarios, roles y sesiones" as U
+ component "Pacientes y expediente" as E
+ component "Atención médica diaria" as A
+ component "Evaluación ocupacional" as O
+ component "Vigilancia y seguimiento" as V
+ component "Riesgos y reportes" as R
+ component "Emisión de documentos" as D
+ component "Auditoría" as AU
+ interface "IPermisos" as IP
+ interface "IExpediente" as IE
+ interface "IAtenciones" as IA
+ interface "IDocumentos" as ID
+ interface "IAuditoría" as IL
+ U - IP
+ E - IE
+ A - IA
+ D - ID
+ AU - IL
+ UI ..> IA : registra consulta
+ UI ..> ID : solicita documento
+ UI ..> IP : sesión
+ A ..> IP : verifica permisos y autoría
+ A ..> IE : recupera expediente
+ A ..> IL : registra operación
+ D ..> IP : verifica acceso
+ D ..> IA : obtiene atención fuente
+ D ..> IL : audita emisión
+ O ..> IE
+ V ..> IE
+ R ..> IP
+}
+database "PostgreSQL" as DB
+folder "Archivos privados" as F
+A --> DB : ORM
+E --> DB : ORM
+AU --> DB : registra eventos
+D --> DB : metadatos y vínculo al evento
+D --> F : persiste PDF
+legend
+Interfaces lógicas dentro del mismo proceso Django. PDF mediante WeasyPrint propuesto.
+RF-005 a RF-007, RF-022 a RF-031 · RNF-003 a RNF-007
+endlegend
+@enduml

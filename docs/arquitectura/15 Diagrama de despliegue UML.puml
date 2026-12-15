@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+title 15 Diagrama de despliegue UML\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+node "Puesto institucional autorizado" as Client {
+ artifact "Navegador web" as Browser
+}
+node "Entorno institucional propuesto" as Env {
+ node "Entorno de aplicación" as App {
+  artifact "Aplicación web SMOC\nDjango + render PDF" as Web
+ }
+ node "Entorno de datos" as Data {
+  database "PostgreSQL" as PG
+ }
+ node "Almacenamiento privado" as Store {
+  artifact "Adjuntos y documentos" as Files
+ }
+ node "Destino de respaldos" as Backup
+}
+Browser --> Web : HTTPS
+Web --> PG : conexión PostgreSQL privada
+Web --> Files : acceso autorizado
+PG ..> Backup : copia y restauración
+Files ..> Backup : copia y restauración
+legend
+Escenario propuesto · RNF-001, RNF-003 a RNF-005, RNF-009 y RNF-013.
+TIC debe confirmar nodos físicos o virtuales, red, acceso remoto, TLS interno,
+ubicación de archivos, frecuencia de respaldo y pruebas de restauración.
+endlegend
+@enduml

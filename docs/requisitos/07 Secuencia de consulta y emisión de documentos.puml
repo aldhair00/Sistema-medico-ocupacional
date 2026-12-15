@@ -1,0 +1,68 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+title 07 Secuencia de consulta y emisión de documentos\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+actor "Médica ocupacional" as M
+boundary "Interfaz clínica" as UI
+control "Sesión y permisos" as P
+control "Servicio de atención" as A
+control "Servicio de documentos" as D
+database "Persistencia" as DB
+M -> UI : Abrir expediente y consultar historial
+UI -> P : Verificar sesión y acceso al expediente
+alt Acceso denegado
+ P --> UI : Denegación
+ UI --> M : Informar sin exponer datos clínicos
+else Acceso autorizado
+ P --> UI : Identidad del profesional autenticado
+ UI -> A : Consultar historial del expediente
+ A -> DB : Leer atenciones autorizadas
+ DB --> A : Historial
+ A --> UI : Datos e historial
+ M -> UI : Completar consulta y solicitar guardar
+ UI -> A : Guardar consulta para este expediente
+ A -> P : Verificar permiso de registro y autoría
+ alt Sin permiso o datos incompletos
+  A --> UI : Denegación o campos por corregir
+  UI --> M : Informar resultado
+ else Datos válidos y permiso vigente
+  A -> DB : Guardar atención, fecha y profesional\ny registrar operación de auditoría
+  alt Fallo de guardado
+   DB --> A : Operación no confirmada
+   A --> UI : Informar fallo de guardado
+  else Guardado confirmado
+   DB --> A : Identificador de atención
+   A --> UI : Atención guardada
+   opt Solicita receta
+    M -> UI : Emitir receta
+    UI -> D : Emitir receta para la atención guardada
+    D -> P : Verificar permiso
+    D -> DB : Leer atención autorizada
+    D -> D : Validar tratamiento y aplicar plantilla
+    alt Receta generada
+     D -> DB : Vincular receta a la atención y auditar
+     D --> UI : Receta disponible
+    else Datos insuficientes, denegación o fallo
+     D --> UI : Informar problema sin perder la consulta
+    end
+   end
+   opt Solicita certificado médico
+    M -> UI : Emitir certificado médico de consulta
+    UI -> D : Emitir certificado para la atención guardada
+    D -> P : Verificar permiso
+    D -> DB : Leer atención autorizada
+    D -> D : Validar campos y aplicar plantilla
+    alt Certificado generado
+     D -> DB : Vincular certificado a la atención y auditar
+     D --> UI : Certificado disponible
+    else Datos insuficientes, denegación o fallo
+     D --> UI : Informar problema sin perder la consulta
+    end
+   end
+  end
+ end
+end
+legend
+CU-06 a CU-09 · RF-005 a RF-007 y RF-022 a RF-031
+endlegend
+@enduml
