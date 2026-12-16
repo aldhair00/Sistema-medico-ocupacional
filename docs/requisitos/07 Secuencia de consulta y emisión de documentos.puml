@@ -1,68 +1,110 @@
 @startuml
 skinparam shadowing false
 skinparam monochrome true
-title 07 Secuencia de consulta y emisión de documentos\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+title 07 Secuencia de consulta y emisión de documentos\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
+hide footbox
 actor "Médica ocupacional" as M
-boundary "Interfaz clínica" as UI
-control "Sesión y permisos" as P
-control "Servicio de atención" as A
-control "Servicio de documentos" as D
-database "Persistencia" as DB
+participant "Interfaz clínica" as UI
+participant "Sesión y permisos" as P
+participant "Atención médica" as A
+participant "Documentos" as D
+participant "Persistencia" as DB
+
+== CU-07 · Consultar historial ==
 M -> UI : Abrir expediente y consultar historial
-UI -> P : Verificar sesión y acceso al expediente
-alt Acceso denegado
- P --> UI : Denegación
- UI --> M : Informar sin exponer datos clínicos
-else Acceso autorizado
- P --> UI : Identidad del profesional autenticado
- UI -> A : Consultar historial del expediente
- A -> DB : Leer atenciones autorizadas
- DB --> A : Historial
- A --> UI : Datos e historial
- M -> UI : Completar consulta y solicitar guardar
- UI -> A : Guardar consulta para este expediente
- A -> P : Verificar permiso de registro y autoría
- alt Sin permiso o datos incompletos
-  A --> UI : Denegación o campos por corregir
+UI -> A : Solicitar historial de atenciones
+A -> P : Verificar sesión y acceso al expediente
+P --> A : Resultado e identidad profesional
+break Acceso denegado
+  A --> UI : Denegar acceso
+  UI --> M : Informar denegación
+end
+A -> DB : Leer atenciones autorizadas y registrar acceso
+DB --> A : Historial de atenciones
+A --> UI : Identidad e historial autorizado
+UI --> M : Mostrar expediente y consultas previas
+
+== CU-06 · Registrar consulta ==
+M -> UI : Registrar signos vitales, motivo de consulta, enfermedad actual,\nevolución, diagnóstico CIE-10, tratamiento y recomendaciones
+UI -> A : Guardar atención y medicamento del catálogo, si corresponde
+A -> P : Verificar permiso de registro y autoría
+P --> A : Resultado e identidad profesional
+break Sin permiso o datos inválidos
+  A --> UI : Denegar o señalar campos por corregir
   UI --> M : Informar resultado
- else Datos válidos y permiso vigente
-  A -> DB : Guardar atención, fecha y profesional\ny registrar operación de auditoría
-  alt Fallo de guardado
-   DB --> A : Operación no confirmada
-   A --> UI : Informar fallo de guardado
-  else Guardado confirmado
-   DB --> A : Identificador de atención
-   A --> UI : Atención guardada
-   opt Solicita receta
-    M -> UI : Emitir receta
-    UI -> D : Emitir receta para la atención guardada
-    D -> P : Verificar permiso
-    D -> DB : Leer atención autorizada
-    D -> D : Validar tratamiento y aplicar plantilla
-    alt Receta generada
-     D -> DB : Vincular receta a la atención y auditar
-     D --> UI : Receta disponible
-    else Datos insuficientes, denegación o fallo
-     D --> UI : Informar problema sin perder la consulta
-    end
-   end
-   opt Solicita certificado médico
-    M -> UI : Emitir certificado médico de consulta
-    UI -> D : Emitir certificado para la atención guardada
-    D -> P : Verificar permiso
-    D -> DB : Leer atención autorizada
-    D -> D : Validar campos y aplicar plantilla
-    alt Certificado generado
-     D -> DB : Vincular certificado a la atención y auditar
-     D --> UI : Certificado disponible
-    else Datos insuficientes, denegación o fallo
-     D --> UI : Informar problema sin perder la consulta
-    end
-   end
+end
+A -> DB : Guardar atención, fecha y profesional en el mismo expediente. Auditar
+DB --> A : Resultado del guardado
+break Guardado sin confirmar
+  A --> UI : Informar fallo y permitir reintento
+  UI --> M : Mostrar estado de guardado
+end
+A --> UI : Atención guardada e identificación del evento
+UI --> M : Mostrar atención y opciones de documentos
+
+== CU-08 y CU-09 · Documentos de la consulta ==
+opt Tratamiento indicado y receta solicitada
+  M -> UI : Emitir receta
+  UI -> D : Solicitar receta de la consulta guardada
+  D -> P : Verificar sesión y permiso de emisión
+  P --> D : Resultado e identidad profesional
+  break Emisión denegada
+    D --> UI : Rechazar solicitud
+    UI --> M : Informar denegación
   end
- end
+  D -> DB : Leer atención autorizada
+  DB --> D : Atención y tratamiento e indicaciones, o resultado sin acceso
+  break Atención inaccesible
+    D --> UI : Denegar acceso a la atención
+    UI --> M : Informar resultado
+  end
+  D -> D : Validar datos y aplicar plantilla
+  alt Documento preparado y datos válidos
+    D -> DB : Vincular documento a la atención y auditar
+    DB --> D : Resultado del guardado
+    alt Emisión confirmada
+      D --> UI : Documento disponible
+    else Guardado sin confirmar
+      D --> UI : Informar fallo de emisión
+    end
+  else Datos insuficientes o fallo de generación
+    D --> UI : Informar problema y conservar consulta
+  end
+  UI --> M : Mostrar resultado de la emisión
+end
+
+opt Certificado médico solicitado
+  M -> UI : Emitir certificado médico
+  UI -> D : Solicitar certificado médico de la consulta guardada
+  D -> P : Verificar sesión y permiso de emisión
+  P --> D : Resultado e identidad profesional
+  break Emisión denegada
+    D --> UI : Rechazar solicitud
+    UI --> M : Informar denegación
+  end
+  D -> DB : Leer atención autorizada
+  DB --> D : Atención y datos del certificado, o resultado sin acceso
+  break Atención inaccesible
+    D --> UI : Denegar acceso a la atención
+    UI --> M : Informar resultado
+  end
+  D -> D : Validar datos y aplicar plantilla
+  alt Documento preparado y datos válidos
+    D -> DB : Vincular documento a la atención y auditar
+    DB --> D : Resultado del guardado
+    alt Emisión confirmada
+      D --> UI : Documento disponible
+    else Guardado sin confirmar
+      D --> UI : Informar fallo de emisión
+    end
+  else Datos insuficientes o fallo de generación
+    D --> UI : Informar problema y conservar consulta
+  end
+  UI --> M : Mostrar resultado de la emisión
 end
 legend
-CU-06 a CU-09 · RF-005 a RF-007 y RF-022 a RF-031
+RF-005 a RF-007 y RF-022 a RF-031 · RN-005 · RNF-005.
+CA-10 corresponde a consulta diaria. CA-11 comprueba la receta desde evaluación ocupacional.
+PV-002, PV-004, PV-008, PV-011, PV-012 y PV-014 siguen abiertos.
 endlegend
 @enduml

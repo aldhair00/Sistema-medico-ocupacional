@@ -1,94 +1,161 @@
 @startuml
 skinparam shadowing false
 skinparam monochrome true
-title 11 Diagrama de clases UML\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+title 11 Diagrama de clases UML\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
 hide empty members
-skinparam linetype ortho
-class Persona {
- identificación
- nombres
+package "Expediente y atención" {
+  class Persona {
+    identificación
+    nombres
+  }
+  class Expediente {
+    número
+    +consultarHistorial()
+  }
+  class EvaluacionOcupacional {
+    autor : CuentaUsuario [1]
+    fecha
+    tipo
+    aptitud
+  }
+  class AtencionMedica {
+    autor : CuentaUsuario [1]
+    fecha
+    motivo
+    enfermedadActual
+    evolucion
+    signosVitales
+    +registrar()
+  }
+  class DiagnosticoCatalogo {
+    códigoCIE10
+    descripción
+  }
+  class IndicacionTratamiento {
+    indicaciones
+  }
+  class MedicamentoCatalogo {
+    nombre
+  }
+  Persona "1" -- "0..1" Expediente
+  Expediente "1" -- "0..*" EvaluacionOcupacional
+  Expediente "1" -- "0..*" AtencionMedica
+  AtencionMedica "0..*" -- "0..*" DiagnosticoCatalogo
+  EvaluacionOcupacional "0..*" -- "0..*" DiagnosticoCatalogo
+  AtencionMedica "1" -- "0..*" IndicacionTratamiento
+  IndicacionTratamiento "0..*" -- "0..1" MedicamentoCatalogo
 }
-class VinculoLaboral {
- dependencia
- puesto
- fechaInicio
- fechaFin
+package "Documentos clínicos" {
+  abstract class DocumentoClinico {
+    autor : CuentaUsuario [1]
+    fechaEmisión
+  }
+  class CertificadoOcupacional
+  class Receta
+  class CertificadoMedico {
+    reposo
+  }
+  DocumentoClinico <|-- CertificadoOcupacional
+  DocumentoClinico <|-- Receta
+  DocumentoClinico <|-- CertificadoMedico
 }
-class Expediente {
- número
- +consultarHistorial()
-}
-class EvaluacionOcupacional {
- fecha
- tipo
- aptitud
-}
-class CertificadoOcupacional {
- fechaEmisión
-}
-class AtencionMedica {
- fecha
- motivo
- problemaActual
- signosVitales
- +registrar()
-}
-class DiagnosticoCatalogo {
- códigoCIE10
- descripción
-}
-class IndicacionTratamiento {
- indicaciones
-}
-class MedicamentoCatalogo {
- nombre
-}
-class Receta {
- fechaEmisión
-}
-class CertificadoMedico {
- fechaEmisión
- reposo
-}
-class CasoSeguimiento {
- +programarControl()
-}
-class ControlMedico {
- fechaProgramada
- resultado
-}
-class InformeSeguimiento
-class CuentaUsuario {
- estado
- +activar()
- +desactivar()
-}
-class Rol
-class Permiso
-class RegistroAuditoria {
- fecha
- acción
-}
-Persona "1" -- "0..1" Expediente
-Persona "1" -- "0..*" VinculoLaboral
-Expediente "1" -- "0..*" EvaluacionOcupacional
 EvaluacionOcupacional "1" -- "0..*" CertificadoOcupacional
-Expediente "1" -- "0..*" AtencionMedica
-AtencionMedica "0..*" -- "0..*" DiagnosticoCatalogo
-AtencionMedica "1" -- "0..*" IndicacionTratamiento
-IndicacionTratamiento "0..*" -- "0..1" MedicamentoCatalogo
-AtencionMedica "1" -- "0..*" Receta
 AtencionMedica "1" -- "0..*" CertificadoMedico
-CuentaUsuario "1" -- "0..*" AtencionMedica : autoría
-CuentaUsuario "1" -- "0..*" EvaluacionOcupacional : autoría
+AtencionMedica "0..1" -- "0..*" Receta : origen
+EvaluacionOcupacional "0..1" -- "0..*" Receta : origen
+note right of Receta
+  {xor} Una receta tiene exactamente un evento de origen.
+  El origen en evaluación queda sujeto a PV-012.
+end note
+
+package "Vigilancia y seguimiento" {
+  class CasoSeguimiento {
+    autor : CuentaUsuario [1]
+    motivo
+    estado
+    fechaApertura
+    +programarControl()
+  }
+  class ControlMedico {
+    autor : CuentaUsuario [1]
+    fechaProgramada
+    estado
+  }
+  class ReprogramacionControl {
+    autor : CuentaUsuario [1]
+    fechaAnterior
+    fechaNueva
+    fechaCambio
+  }
+  class Evolucion {
+    autor : CuentaUsuario [1]
+    resultado
+    recomendaciones
+    reintegroOAdaptacion
+  }
+  class InformeSeguimiento {
+    autor : CuentaUsuario [1]
+    valoración
+    pronóstico
+    recomendaciones
+    fechaEmisión
+  }
+  CasoSeguimiento "1" -- "0..*" ControlMedico
+  ControlMedico "1" -- "0..*" ReprogramacionControl
+  CasoSeguimiento "1" -- "0..*" Evolucion
+  ControlMedico "0..1" -- "0..*" Evolucion : puede originar
+  CasoSeguimiento "1" -- "0..*" InformeSeguimiento
+}
 Expediente "1" -- "0..*" CasoSeguimiento
-CasoSeguimiento "1" -- "0..*" ControlMedico
-CasoSeguimiento "1" -- "0..*" InformeSeguimiento
-CuentaUsuario "0..*" -- "0..*" Rol
-Rol "0..*" -- "0..*" Permiso
-CuentaUsuario "0..1" -- "0..*" RegistroAuditoria : actor identificado
+CasoSeguimiento "0..*" -- "0..*" DiagnosticoCatalogo
+
+package "Vínculo y riesgos laborales" {
+  class VinculoLaboral {
+    dependencia
+    fechaInicio
+    fechaFin
+  }
+  class PuestoTrabajo {
+    nombre
+  }
+  class FactorRiesgo {
+    peligro
+  }
+  class EvaluacionRiesgo {
+    versión
+    fecha
+    nivel
+    medidasControl
+  }
+  PuestoTrabajo "0..1" -- "0..*" VinculoLaboral
+  PuestoTrabajo "1" -- "0..*" EvaluacionRiesgo
+  FactorRiesgo "1" -- "0..*" EvaluacionRiesgo
+  note right of EvaluacionRiesgo
+    Cada actualización conserva las versiones
+    previas del mismo puesto y factor.
+  end note
+}
+Persona "1" -- "0..*" VinculoLaboral
+
+package "Acceso y trazabilidad" {
+  class CuentaUsuario {
+    estado
+    +activar()
+    +desactivar()
+  }
+  class Rol
+  class Permiso
+  class RegistroAuditoria {
+    fecha
+    acción
+  }
+  CuentaUsuario "1" -- "0..*" RegistroConAutor : autoría
+  CuentaUsuario "0..*" -- "0..*" Rol
+  Rol "0..*" -- "0..*" Permiso
+  CuentaUsuario "0..1" -- "0..*" RegistroAuditoria : actor identificado
+}
 legend
-Borrador de diseño. Versiones de documentos, roles y multiplicidades\na revisar con el equipo antes de trasladarlas al modelo de datos.
-RF-001 a RF-039 · RN-001 a RN-009
+RF-001 a RF-044 · RN-005 · CA-10 y CA-11 · H02 y H10.
+PV-005, PV-008, PV-012 y PV-013 siguen abiertos.
 endlegend
 @enduml

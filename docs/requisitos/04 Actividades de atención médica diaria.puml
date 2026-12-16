@@ -1,54 +1,84 @@
 @startuml
 skinparam shadowing false
 skinparam monochrome true
-title 04 Actividades de atención médica diaria\nSMOC UTEQ · Borrador para revisión · 14 dic 2026
+title 04 Actividades de atención médica diaria\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
 |Médica ocupacional|
 start
 :Seleccionar expediente y abrir atención;
 |SMOC|
 :Validar sesión y permisos;
 if (¿Acceso autorizado?) then (Sí)
-  :Cargar identidad e historial autorizado;
+  :Cargar identidad e historial autorizado\ny registrar acceso;
 else (No)
   :Denegar acceso y auditar según política;
   stop
 endif
 |Médica ocupacional|
 :Consultar antecedentes y atenciones previas;
-:Registrar signos vitales, motivo y problema actual;
-:Registrar diagnóstico CIE-10, tratamiento e indicaciones;
+:Registrar signos vitales, motivo de consulta,\nenfermedad actual y evolución médica;
+:Registrar diagnóstico CIE-10, tratamiento con\nmedicamento del catálogo y recomendaciones;
+(A)
 :Solicitar guardar;
 |SMOC|
-while (¿Datos incompletos o inválidos?) is (Sí)
-  :Indicar campos por corregir;
+:Verificar permiso de registro y autoría;
+if (¿Permiso vigente?) then (Sí)
+  :Validar datos de la consulta;
+else (No)
+  :Denegar guardado e informar;
+  stop
+endif
+if (¿Datos válidos?) then (Sí)
+  :Guardar consulta en el mismo expediente\ncon fecha y profesional. Auditar;
+else (No)
+  :Señalar campos por corregir;
   |Médica ocupacional|
-  :Corregir y volver a guardar;
-  |SMOC|
-endwhile (No)
-:Guardar atención en el mismo expediente\ncon fecha y profesional responsable;
+  :Corregir datos;
+  (A)
+  detach
+endif
+|SMOC|
 if (¿Guardado confirmado?) then (Sí)
-  :Mostrar atención y opciones de documentos;
+  :Mostrar atención guardada;
 else (No)
   :Informar fallo y permitir reintento;
   stop
 endif
 |Médica ocupacional|
-if (¿Corresponde receta?) then (Sí)
-  :Solicitar receta;
+if (¿Indicó tratamiento y solicita receta?) then (Sí)
   |SMOC|
-  :Generar y vincular receta a la atención\nsi los datos y permisos lo permiten;
+  :Verificar permiso y datos de la receta;
+  if (¿Emisión autorizada y datos válidos?) then (Sí)
+    :Intentar generar y vincular receta\na la consulta. Auditar la emisión;
+    if (¿Emisión confirmada?) then (Sí)
+      :Mostrar receta disponible;
+    else (No)
+      :Informar fallo de emisión;
+    endif
+  else (No)
+    :Denegar o indicar datos por corregir;
+  endif
 endif
 |Médica ocupacional|
-if (¿Corresponde certificado médico?) then (Sí)
-  :Solicitar certificado médico;
+if (¿Solicita certificado médico?) then (Sí)
   |SMOC|
-  :Generar y vincular certificado a la atención\nsi los datos y permisos lo permiten;
+  :Verificar permiso y datos del certificado;
+  if (¿Emisión autorizada y datos válidos?) then (Sí)
+    :Intentar generar y vincular certificado médico\na la consulta. Auditar la emisión;
+    if (¿Emisión confirmada?) then (Sí)
+      :Mostrar certificado disponible;
+    else (No)
+      :Informar fallo de emisión;
+    endif
+  else (No)
+    :Denegar o indicar datos por corregir;
+  endif
 endif
 |SMOC|
-:Mostrar documentos disponibles o\ninformar fallos por documento;
+:Conservar la consulta en el historial;
 stop
 legend
-CU-06 a CU-09 · RF-005 a RF-007 y RF-022 a RF-031
-Decisiones independientes: receta, certificado, ambos o ninguno.
+CU-06 a CU-09 · RF-005 a RF-007 y RF-022 a RF-031 · RN-005.
+CA-10 recorre la consulta diaria. CA-11 cubre la receta desde evaluación ocupacional.
+PV-002, PV-004, PV-008, PV-011, PV-012 y PV-014 siguen abiertos.
 endlegend
 @enduml
