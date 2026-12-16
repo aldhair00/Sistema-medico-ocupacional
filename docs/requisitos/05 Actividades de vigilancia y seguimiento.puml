@@ -1,0 +1,90 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+title 05 Actividades de vigilancia y seguimiento\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
+|Médica ocupacional|
+start
+:Seleccionar expediente y abrir seguimiento;
+|SMOC|
+:Validar sesión y permisos;
+if (¿Acceso autorizado?) then (Sí)
+  :Cargar expediente y casos de seguimiento existentes;
+else (No)
+  :Denegar acceso y auditar según política;
+  stop
+endif
+|Médica ocupacional|
+if (¿Existe un caso abierto por el mismo motivo?) then (Sí)
+  :Seleccionar caso existente;
+else (No)
+  :Registrar motivo, antecedentes, evaluación,\ndiagnóstico CIE-10 y recomendaciones del caso;
+  |SMOC|
+  :Guardar caso en el mismo expediente\ncon fecha y profesional responsable;
+endif
+|Médica ocupacional|
+(A)
+:Programar control con fecha establecida;
+|SMOC|
+:Guardar control pendiente vinculado al caso;
+(B)
+:Mostrar el control entre los pendientes,\no entre los vencidos si pasó la fecha;
+|Médica ocupacional|
+:Revisar controles pendientes y vencidos;
+if (¿Se cambia la fecha?) then (Sí)
+  |SMOC|
+  :Reprogramar el control\nconservando la fecha anterior;
+  (B)
+  detach
+else (No)
+endif
+|Médica ocupacional|
+:Registrar resultado y evolución;
+if (¿Corresponde reintegro o adaptación laboral?) then (Sí)
+  :Registrar reintegro o adaptación;
+endif
+:Registrar recomendaciones y solicitar guardar;
+|SMOC|
+(C)
+if (¿Datos incompletos o inválidos?) then (Sí)
+  :Indicar campos por corregir;
+  |Médica ocupacional|
+  :Corregir y volver a guardar;
+  (C)
+  detach
+else (No)
+endif
+|SMOC|
+:Guardar evolución con fecha y profesional,\nmarcar el control como atendido\ny retirarlo del listado pendiente;
+|Médica ocupacional|
+if (¿Requiere otro control?) then (Sí)
+  (A)
+  detach
+else (No)
+endif
+if (¿Corresponde informe de seguimiento?) then (Sí)
+  :Solicitar informe;
+  |SMOC|
+  :Precargar identificación, caso,\ncontroles y evolución registrados;
+  |Médica ocupacional|
+  :Redactar valoración, pronóstico\ny recomendaciones;
+  :Revisar y confirmar informe;
+  |SMOC|
+  :Generar informe y asociarlo al expediente;
+endif
+|Médica ocupacional|
+if (¿Se cierra el caso?) then (Sí)
+  :Solicitar cierre del caso;
+  |SMOC|
+  :Registrar cierre del caso;
+else (No: el caso sigue abierto)
+endif
+|SMOC|
+:Registrar operaciones en la auditoría;
+stop
+legend
+CU-12 a CU-15 · RF-005 a RF-007 y RF-032 a RF-039 · RN-001, RN-006 y RN-009 · CA-12 y CA-13
+PV-006: estado el día previsto, vencimiento, reprogramación, fin de la alerta, canal y destinatarios.
+PV-001 y PV-002: delimitar reintegro frente a evaluación ocupacional. Estados detallados en el diagrama 13.
+Los conectores A, B y C indican el regreso a ese punto del recorrido.
+endlegend
+@enduml
