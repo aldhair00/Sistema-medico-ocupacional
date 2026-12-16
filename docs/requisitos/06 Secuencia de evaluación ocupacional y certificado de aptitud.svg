@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1768 3735" width="1768" height="3735" font-family="Arial, sans-serif" stroke="#111" stroke-width="1.5" fill="none" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Evaluación periódica y emisión de aptitud</title><desc id="descripcion">Secuencia UML con verificación de acceso, historial opcional, cierre y emisión vinculada al evento actual. Los fragmentos break interrumpen el recorrido ante errores.</desc>
+<rect width="100%" height="100%" fill="white" stroke="none"/>
+<text x="28" y="42" font-size="28" text-anchor="start" font-weight="700" stroke="none" fill="#111">06   Secuencia de evaluación ocupacional y certificado de aptitud</text>
+<text x="28" y="73" font-size="18" text-anchor="start" font-weight="400" stroke="none" fill="#111">UTEQ   /   Historia clínica ocupacional   /   Evaluación periódica</text>
+<text x="1740" y="73" font-size="17" text-anchor="end" font-weight="400" stroke="none" fill="#111">ERS v0.3   ·   Versión para validación   ·   16 dic 2026</text>
+<path d="M26 90 L1744 90"/>
+<circle cx="165" cy="110" r="8"/>
+<path d="M165 118 v19 l-13 14 M165 137 l13 14 M148 125 h34"/>
+<text x="165" y="175" font-size="17" text-anchor="middle" font-weight="700" stroke="none" fill="#111">Médica ocupacional</text>
+<rect x="331" y="122" width="248" height="52" fill="white"/>
+<text x="455" y="154" font-size="18" text-anchor="middle" font-weight="700" stroke="none" fill="#111">Interfaz clínica</text>
+<rect x="621" y="122" width="248" height="52" fill="white"/>
+<text x="745" y="154" font-size="18" text-anchor="middle" font-weight="700" stroke="none" fill="#111">Sesión y permisos</text>
+<rect x="911" y="122" width="248" height="52" fill="white"/>
+<text x="1035" y="154" font-size="18" text-anchor="middle" font-weight="700" stroke="none" fill="#111">Evaluación ocupacional</text>
+<rect x="1201" y="122" width="248" height="52" fill="white"/>
+<text x="1325" y="154" font-size="18" text-anchor="middle" font-weight="700" stroke="none" fill="#111">Documentos</text>
+<rect x="1491" y="122" width="248" height="52" fill="white"/>
+<text x="1615" y="154" font-size="18" text-anchor="middle" font-weight="700" stroke="none" fill="#111">Persistencia</text>
+<path d="M165 175 V3652" stroke-dasharray="6 6" stroke-width="1"/><path d="M455 175 V3652" stroke-dasharray="6 6" stroke-width="1"/><path d="M745 175 V3652" stroke-dasharray="6 6" stroke-width="1"/><path d="M1035 175 V3652" stroke-dasharray="6 6" stroke-width="1"/><path d="M1325 175 V3652" stroke-dasharray="6 6" stroke-width="1"/><path d="M1615 175 V3652" stroke-dasharray="6 6" stroke-width="1"/>
+<rect x="24" y="202" width="1720" height="36" fill="white"/>
+<text x="884" y="227" font-size="19" text-anchor="middle" font-weight="700" stroke="none" fill="#111">CU-01 y CU-03 · Apertura de la periódica</text>
+<rect x="168" y="255" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="270" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Seleccionar expediente</text>
+<rect x="168" y="274" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="289" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">e iniciar periódica</text>
+<path d="M165 298 L455 298"/>
+<path d="M443 293 L455 298 L443 303 Z" fill="#111"/>
+<rect x="513" y="318" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="333" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Solicitar evaluación del expediente seleccionado</text>
+<path d="M455 342 L1035 342"/>
+<path d="M1023 337 L1035 342 L1023 347 Z" fill="#111"/>
+<rect x="748" y="362" width="284" height="19" fill="white" stroke="none"/>
+<text x="890" y="377" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Verificar sesión y permisos</text>
+<path d="M1035 386 L745 386"/>
+<path d="M757 381 L745 386 L757 391 Z" fill="#111"/>
+<rect x="748" y="406" width="284" height="19" fill="white" stroke="none"/>
+<text x="890" y="421" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Resultado e identidad</text>
+<path d="M745 430 L1035 430" stroke-dasharray="7 5"/>
+<path d="M1023 425 L1035 430 L1023 435" />
+<rect x="24" y="446" width="1720" height="34" fill="white"/>
+<path d="M107 446 v19 l-14 15"/>
+<text x="60" y="469" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">break</text>
+<text x="122" y="469" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Acceso denegado]</text>
+<rect x="513" y="495" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="510" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Rechazar la operación sin datos clínicos</text>
+<path d="M1035 519 L455 519" stroke-dasharray="7 5"/>
+<path d="M467 514 L455 519 L467 524" />
+<rect x="168" y="539" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="554" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Informar denegación</text>
+<path d="M455 563 L165 563" stroke-dasharray="7 5"/>
+<path d="M177 558 L165 563 L177 568" />
+<path d="M24 446 V579 H1744 V446"/>
+<rect x="1093" y="596" width="464" height="19" fill="white" stroke="none"/>
+<text x="1325" y="611" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Registrar acceso y leer identificación y puesto</text>
+<path d="M1035 620 L1615 620"/>
+<path d="M1603 615 L1615 620 L1603 625 Z" fill="#111"/>
+<rect x="1093" y="640" width="464" height="19" fill="white" stroke="none"/>
+<text x="1325" y="655" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Datos disponibles del expediente</text>
+<path d="M1615 664 L1035 664" stroke-dasharray="7 5"/>
+<path d="M1047 659 L1035 664 L1047 669" />
+<rect x="513" y="684" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="699" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Precargar identificación y puesto</text>
+<path d="M1035 708 L455 708" stroke-dasharray="7 5"/>
+<path d="M467 703 L455 708 L467 713" />
+<rect x="168" y="728" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="743" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Mostrar FEMO sin copiar</text>
+<rect x="168" y="747" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="762" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">la valoración anterior</text>
+<path d="M455 771 L165 771" stroke-dasharray="7 5"/>
+<path d="M177 766 L165 771 L177 776" />
+<rect x="24" y="787" width="1720" height="34" fill="white"/>
+<path d="M107 787 v19 l-14 15"/>
+<text x="60" y="810" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">opt</text>
+<text x="122" y="810" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[CU-04 · La médica solicita consultar una evaluación anterior]</text>
+<rect x="168" y="836" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="851" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Elegir evaluación previa</text>
+<path d="M165 860 L455 860"/>
+<path d="M443 855 L455 860 L443 865 Z" fill="#111"/>
+<rect x="513" y="880" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="895" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Solicitar el evento del mismo expediente</text>
+<path d="M455 904 L1035 904"/>
+<path d="M1023 899 L1035 904 L1023 909 Z" fill="#111"/>
+<rect x="748" y="924" width="284" height="19" fill="white" stroke="none"/>
+<text x="890" y="939" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Verificar permiso de lectura</text>
+<path d="M1035 948 L745 948"/>
+<path d="M757 943 L745 948 L757 953 Z" fill="#111"/>
+<rect x="748" y="968" width="284" height="19" fill="white" stroke="none"/>
+<text x="890" y="983" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Resultado de acceso</text>
+<path d="M745 992 L1035 992" stroke-dasharray="7 5"/>
+<path d="M1023 987 L1035 992 L1023 997" />
+<rect x="44" y="1008" width="1680" height="34" fill="white"/>
+<path d="M127 1008 v19 l-14 15"/>
+<text x="80" y="1031" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">alt</text>
+<text x="142" y="1031" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Lectura autorizada]</text>
+<rect x="1093" y="1057" width="464" height="19" fill="white" stroke="none"/>
+<text x="1325" y="1072" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Consultar evento y registrar acceso</text>
+<path d="M1035 1081 L1615 1081"/>
+<path d="M1603 1076 L1615 1081 L1603 1086 Z" fill="#111"/>
+<rect x="1093" y="1101" width="464" height="19" fill="white" stroke="none"/>
+<text x="1325" y="1116" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Evaluación anterior</text>
+<path d="M1615 1125 L1035 1125" stroke-dasharray="7 5"/>
+<path d="M1047 1120 L1035 1125 L1047 1130" />
+<rect x="513" y="1145" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="1160" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Devolver historial de solo lectura</text>
+<path d="M1035 1169 L455 1169" stroke-dasharray="7 5"/>
+<path d="M467 1164 L455 1169 L467 1174" />
+<rect x="168" y="1189" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="1204" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Mostrar sin alterar el FEMO</text>
+<path d="M455 1213 L165 1213" stroke-dasharray="7 5"/>
+<path d="M177 1208 L165 1213 L177 1218" />
+<path d="M44 1229 L1724 1229" stroke-dasharray="7 5"/>
+<rect x="46" y="1233" width="248" height="24" fill="white" stroke="none"/>
+<text x="60" y="1253" font-size="16" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Lectura denegada]</text>
+<rect x="513" y="1270" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="1285" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Denegar sin devolver el evento</text>
+<path d="M1035 1294 L455 1294" stroke-dasharray="7 5"/>
+<path d="M467 1289 L455 1294 L467 1299" />
+<rect x="168" y="1314" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="1329" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Mantener el FEMO actual</text>
+<path d="M455 1338 L165 1338" stroke-dasharray="7 5"/>
+<path d="M177 1333 L165 1338 L177 1343" />
+<path d="M44 1008 V1354 H1724 V1008"/>
+<path d="M24 787 V1367 H1744 V787"/>
+<rect x="24" y="1388" width="1720" height="36" fill="white"/>
+<text x="884" y="1413" font-size="19" text-anchor="middle" font-weight="700" stroke="none" fill="#111">CU-03 · Valoración actual y cierre</text>
+<rect x="168" y="1441" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="1456" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Confirmar puesto y registrar</text>
+<rect x="168" y="1460" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="1475" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">hallazgos, diagnóstico y aptitud</text>
+<path d="M165 1484 L455 1484"/>
+<path d="M443 1479 L455 1484 L443 1489 Z" fill="#111"/>
+<rect x="168" y="1504" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="1519" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Solicitar cierre</text>
+<path d="M165 1528 L455 1528"/>
+<path d="M443 1523 L455 1528 L443 1533 Z" fill="#111"/>
+<rect x="513" y="1548" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="1563" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Enviar valoración actual para cierre</text>
+<path d="M455 1572 L1035 1572"/>
+<path d="M1023 1567 L1035 1572 L1023 1577 Z" fill="#111"/>
+<rect x="748" y="1592" width="284" height="19" fill="white" stroke="none"/>
+<text x="890" y="1607" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Validar permiso de cierre</text>
+<path d="M1035 1616 L745 1616"/>
+<path d="M757 1611 L745 1616 L757 1621 Z" fill="#111"/>
+<rect x="748" y="1636" width="284" height="19" fill="white" stroke="none"/>
+<text x="890" y="1651" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Resultado y profesional</text>
+<path d="M745 1660 L1035 1660" stroke-dasharray="7 5"/>
+<path d="M1023 1655 L1035 1660 L1023 1665" />
+<rect x="24" y="1676" width="1720" height="34" fill="white"/>
+<path d="M107 1676 v19 l-14 15"/>
+<text x="60" y="1699" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">break</text>
+<text x="122" y="1699" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Sin permiso o datos incompletos]</text>
+<rect x="513" y="1725" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="1740" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Denegar o indicar campos pendientes</text>
+<path d="M1035 1749 L455 1749" stroke-dasharray="7 5"/>
+<path d="M467 1744 L455 1749 L467 1754" />
+<rect x="168" y="1769" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="1784" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Sin cierre ni certificado</text>
+<path d="M455 1793 L165 1793" stroke-dasharray="7 5"/>
+<path d="M177 1788 L165 1793 L177 1798" />
+<path d="M24 1676 V1809 H1744 V1676"/>
+<rect x="1093" y="1826" width="464" height="19" fill="white" stroke="none"/>
+<text x="1325" y="1841" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Guardar cierre, conclusión, fecha y autoría. Auditar</text>
+<path d="M1035 1850 L1615 1850"/>
+<path d="M1603 1845 L1615 1850 L1603 1855 Z" fill="#111"/>
+<rect x="1093" y="1870" width="464" height="19" fill="white" stroke="none"/>
+<text x="1325" y="1885" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Resultado del guardado</text>
+<path d="M1615 1894 L1035 1894" stroke-dasharray="7 5"/>
+<path d="M1047 1889 L1035 1894 L1047 1899" />
+<rect x="24" y="1910" width="1720" height="34" fill="white"/>
+<path d="M107 1910 v19 l-14 15"/>
+<text x="60" y="1933" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">break</text>
+<text x="122" y="1933" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Cierre sin confirmar]</text>
+<rect x="513" y="1959" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="1974" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Detener la emisión y solicitar verificación</text>
+<path d="M1035 1983 L455 1983" stroke-dasharray="7 5"/>
+<path d="M467 1978 L455 1983 L467 1988" />
+<rect x="168" y="2003" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="2018" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Mostrar estado sin confirmar</text>
+<path d="M455 2027 L165 2027" stroke-dasharray="7 5"/>
+<path d="M177 2022 L165 2027 L177 2032" />
+<path d="M24 1910 V2043 H1744 V1910"/>
+<rect x="513" y="2060" width="464" height="19" fill="white" stroke="none"/>
+<text x="745" y="2075" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Confirmar cierre e identificar la periódica</text>
+<path d="M1035 2084 L455 2084" stroke-dasharray="7 5"/>
+<path d="M467 2079 L455 2084 L467 2089" />
+<rect x="168" y="2104" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="2119" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Habilitar solicitud de aptitud</text>
+<path d="M455 2128 L165 2128" stroke-dasharray="7 5"/>
+<path d="M177 2123 L165 2128 L177 2133" />
+<rect x="24" y="2152" width="1720" height="36" fill="white"/>
+<text x="884" y="2177" font-size="19" text-anchor="middle" font-weight="700" stroke="none" fill="#111">CU-05 · Emisión desde la evaluación cerrada</text>
+<rect x="168" y="2205" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="2220" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Solicitar certificado de aptitud</text>
+<path d="M165 2229 L455 2229"/>
+<path d="M443 2224 L455 2229 L443 2234 Z" fill="#111"/>
+<rect x="658" y="2249" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="2264" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Consultar autorización para la periódica seleccionada</text>
+<path d="M455 2273 L1325 2273"/>
+<path d="M1313 2268 L1325 2273 L1313 2278 Z" fill="#111"/>
+<rect x="803" y="2293" width="464" height="19" fill="white" stroke="none"/>
+<text x="1035" y="2308" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Verificar permiso de emisión</text>
+<path d="M1325 2317 L745 2317"/>
+<path d="M757 2312 L745 2317 L757 2322 Z" fill="#111"/>
+<rect x="803" y="2337" width="464" height="19" fill="white" stroke="none"/>
+<text x="1035" y="2352" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Resultado e identidad profesional</text>
+<path d="M745 2361 L1325 2361" stroke-dasharray="7 5"/>
+<path d="M1313 2356 L1325 2361 L1313 2366" />
+<rect x="24" y="2377" width="1720" height="34" fill="white"/>
+<path d="M107 2377 v19 l-14 15"/>
+<text x="60" y="2400" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">break</text>
+<text x="122" y="2400" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Emisión no autorizada]</text>
+<rect x="658" y="2426" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="2441" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Rechazar solicitud sin exponer datos clínicos</text>
+<path d="M1325 2450 L455 2450" stroke-dasharray="7 5"/>
+<path d="M467 2445 L455 2450 L467 2455" />
+<rect x="168" y="2470" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="2485" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Informar denegación</text>
+<path d="M455 2494 L165 2494" stroke-dasharray="7 5"/>
+<path d="M177 2489 L165 2494 L177 2499" />
+<path d="M24 2377 V2510 H1744 V2377"/>
+<rect x="658" y="2527" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="2542" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Solicitar confirmación del evento</text>
+<path d="M1325 2551 L455 2551" stroke-dasharray="7 5"/>
+<path d="M467 2546 L455 2551 L467 2556" />
+<rect x="168" y="2571" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="2586" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Mostrar evaluación elegida</text>
+<path d="M455 2595 L165 2595" stroke-dasharray="7 5"/>
+<path d="M177 2590 L165 2595 L177 2600" />
+<rect x="168" y="2615" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="2630" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Confirmar evaluación</text>
+<path d="M165 2639 L455 2639"/>
+<path d="M443 2634 L455 2639 L443 2644 Z" fill="#111"/>
+<rect x="658" y="2659" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="2674" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Consultar evento seleccionado</text>
+<path d="M455 2683 L1325 2683"/>
+<path d="M1313 2678 L1325 2683 L1313 2688 Z" fill="#111"/>
+<rect x="1328" y="2703" width="284" height="19" fill="white" stroke="none"/>
+<text x="1470" y="2718" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Leer evento cerrado,</text>
+<rect x="1328" y="2722" width="284" height="19" fill="white" stroke="none"/>
+<text x="1470" y="2737" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">persona y profesional</text>
+<path d="M1325 2746 L1615 2746"/>
+<path d="M1603 2741 L1615 2746 L1603 2751 Z" fill="#111"/>
+<rect x="1328" y="2766" width="284" height="19" fill="white" stroke="none"/>
+<text x="1470" y="2781" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Estado y datos del evento</text>
+<path d="M1615 2790 L1325 2790" stroke-dasharray="7 5"/>
+<path d="M1337 2785 L1325 2790 L1337 2795" />
+<rect x="24" y="2806" width="1720" height="34" fill="white"/>
+<path d="M107 2806 v19 l-14 15"/>
+<text x="60" y="2829" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">break</text>
+<text x="122" y="2829" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Evento sin cierre válido o plantilla no disponible]</text>
+<rect x="658" y="2855" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="2870" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Bloquear emisión e indicar causa</text>
+<path d="M1325 2879 L455 2879" stroke-dasharray="7 5"/>
+<path d="M467 2874 L455 2879 L467 2884" />
+<rect x="168" y="2899" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="2914" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Certificado no emitido</text>
+<path d="M455 2923 L165 2923" stroke-dasharray="7 5"/>
+<path d="M177 2918 L165 2923 L177 2928" />
+<path d="M24 2806 V2939 H1744 V2806"/>
+<rect x="658" y="2956" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="2971" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Presentar datos de la evaluación cerrada</text>
+<path d="M1325 2980 L455 2980" stroke-dasharray="7 5"/>
+<path d="M467 2975 L455 2980 L467 2985" />
+<rect x="168" y="3000" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="3015" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Mostrar datos para revisión</text>
+<path d="M455 3024 L165 3024" stroke-dasharray="7 5"/>
+<path d="M177 3019 L165 3024 L177 3029" />
+<rect x="168" y="3044" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="3059" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Solicitar generación</text>
+<path d="M165 3068 L455 3068"/>
+<path d="M443 3063 L455 3068 L443 3073 Z" fill="#111"/>
+<rect x="658" y="3088" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="3103" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Generar certificado con plantilla validada</text>
+<path d="M455 3112 L1325 3112"/>
+<path d="M1313 3107 L1325 3112 L1313 3117 Z" fill="#111"/>
+<rect x="24" y="3128" width="1720" height="34" fill="white"/>
+<path d="M107 3128 v19 l-14 15"/>
+<text x="60" y="3151" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">break</text>
+<text x="122" y="3151" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Error de generación]</text>
+<rect x="658" y="3177" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="3192" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Conservar cierre e informar fallo</text>
+<path d="M1325 3201 L455 3201" stroke-dasharray="7 5"/>
+<path d="M467 3196 L455 3201 L467 3206" />
+<rect x="168" y="3221" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="3236" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Certificado no generado</text>
+<path d="M455 3245 L165 3245" stroke-dasharray="7 5"/>
+<path d="M177 3240 L165 3245 L177 3250" />
+<path d="M24 3128 V3261 H1744 V3128"/>
+<rect x="1328" y="3278" width="284" height="19" fill="white" stroke="none"/>
+<text x="1470" y="3293" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Vincular certificado generado</text>
+<rect x="1328" y="3297" width="284" height="19" fill="white" stroke="none"/>
+<text x="1470" y="3312" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">al evento y auditar</text>
+<path d="M1325 3321 L1615 3321"/>
+<path d="M1603 3316 L1615 3321 L1603 3326 Z" fill="#111"/>
+<rect x="1328" y="3341" width="284" height="19" fill="white" stroke="none"/>
+<text x="1470" y="3356" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Resultado de la vinculación</text>
+<path d="M1615 3365 L1325 3365" stroke-dasharray="7 5"/>
+<path d="M1337 3360 L1325 3365 L1337 3370" />
+<rect x="24" y="3381" width="1720" height="34" fill="white"/>
+<path d="M107 3381 v19 l-14 15"/>
+<text x="60" y="3404" font-size="16" text-anchor="middle" font-weight="700" stroke="none" fill="#111">alt</text>
+<text x="122" y="3404" font-size="17" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Emisión confirmada]</text>
+<rect x="658" y="3430" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="3445" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Entregar certificado con la conclusión actual</text>
+<path d="M1325 3454 L455 3454" stroke-dasharray="7 5"/>
+<path d="M467 3449 L455 3454 L467 3459" />
+<rect x="168" y="3474" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="3489" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Mostrar certificado de aptitud</text>
+<path d="M455 3498 L165 3498" stroke-dasharray="7 5"/>
+<path d="M177 3493 L165 3498 L177 3503" />
+<path d="M24 3514 L1744 3514" stroke-dasharray="7 5"/>
+<rect x="26" y="3518" width="248" height="24" fill="white" stroke="none"/>
+<text x="40" y="3538" font-size="16" text-anchor="start" font-weight="700" stroke="none" fill="#111">[Fallo de vinculación]</text>
+<rect x="658" y="3555" width="464" height="19" fill="white" stroke="none"/>
+<text x="890" y="3570" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Conservar cierre y verificar antes de reintentar</text>
+<path d="M1325 3579 L455 3579" stroke-dasharray="7 5"/>
+<path d="M467 3574 L455 3579 L467 3584" />
+<rect x="168" y="3599" width="284" height="19" fill="white" stroke="none"/>
+<text x="310" y="3614" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Emisión sin confirmar</text>
+<path d="M455 3623 L165 3623" stroke-dasharray="7 5"/>
+<path d="M177 3618 L165 3623 L177 3628" />
+<path d="M24 3381 V3639 H1744 V3381"/>
+<path d="M24 3656 L1744 3656"/>
+<text x="28" y="3681" font-size="17" text-anchor="start" font-weight="400" stroke="none" fill="#111">CU-01, CU-03, CU-04 y CU-05 · RF-013, RF-018 a RF-021 y RF-031 · CA-06</text>
+<text x="28" y="3710" font-size="17" text-anchor="start" font-weight="400" stroke="none" fill="#111">CU-02 precede al flujo si falta el expediente. La receta se trata en CU-03, variante 6a.</text></svg>

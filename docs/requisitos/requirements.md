@@ -71,6 +71,7 @@ Las referencias de línea corresponden a la transcripción recibida. Se registra
 | 2026-12-12 | Se contrastó F5 con el primer flujo y la ERS v0.1. | Pendientes la fecha de la entrevista, las reglas de vigencia laboral, la prioridad de RF-048 y las plantillas definitivas. |
 | 2026-12-16 | Se consolidó la ERS v0.2 con 18 escenarios y se trazaron 50 RF, 16 RNF y 10 RN. | [Matriz de trazabilidad](Matriz%20de%20trazabilidad.md). Pendientes la revisión del equipo y la validación de PV-001 a PV-015 con los responsables. |
 | 2026-12-16 | ERS v0.3. Se separaron cuenta y vínculo laboral, se precisó el origen de los documentos y se corrigió el ejemplo estadístico. CA-06 incluye la emisión de aptitud de la periódica. | [Seguimiento de H01 a H10](Revisión%20y%20cierre%20de%20la%20fase%201.md). Pendientes la decisión del equipo, el contraste de modelos y los acuerdos institucionales. |
+| 2026-12-16 | Fase 2. Se documentaron CU-01 a CU-05 y la secuencia 06 según la ERS v0.3. | Pendientes la revisión cruzada, la validación con la médica y la decisión sobre la receta de evaluación en PV-012. |
 
 Este registro respalda la evidencia de prácticas. Las horas se incorporarán a partir del tiempo efectivamente registrado.
 
@@ -81,4 +82,7 @@ Este registro respalda la evidencia de prácticas. Las horas se incorporarán a 
 
 ## Fichas de casos de uso
 
+- [CU-01 a CU-05 · Historia clínica ocupacional](Casos%20de%20uso%20de%20historia%20clínica%20ocupacional.md). Incluyen búsqueda, registro manual, evaluación, consulta de antecedentes ocupacionales y emisión de aptitud.
+- [06 · Secuencia de evaluación ocupacional y certificado de aptitud](06%20Secuencia%20de%20evaluación%20ocupacional%20y%20certificado%20de%20aptitud.svg) · [Fuente PlantUML](06%20Secuencia%20de%20evaluación%20ocupacional%20y%20certificado%20de%20aptitud.puml). Recorrido de la periódica con historial opcional, cierre y emisión.
+- CU-12 a CU-17 pendientes de integrar para vigilancia, riesgos y reportes.
 - Fichas CU-06 a CU-11 pendientes de incorporar al repositorio. La [matriz](Matriz%20de%20trazabilidad.md) recoge la atención diaria, el historial, la emisión de documentos, el inicio y cierre de sesión y la administración de cuentas y roles.

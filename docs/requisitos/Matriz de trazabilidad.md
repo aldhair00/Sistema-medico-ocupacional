@@ -22,7 +22,7 @@ La [ERS](levantamiento-uteq.tex) contiene la redacción de referencia de los 50 
 | Seguimiento | CU-12 abrir caso · CU-13 programar controles y revisar alertas · CU-14 registrar evolución · CU-15 generar informe | [Mapa de módulos](../arquitectura/mapa-modulos.svg) |
 | Riesgos y reportes | CU-16 gestionar y consultar riesgos · CU-17 consultar y exportar reportes | [Mapa de módulos](../arquitectura/mapa-modulos.svg) |
 
-Los modelos apoyan la validación. Cada integrante revisa las vistas de su módulo. La receta desde la evaluación se propone como variante de CU-03. La gestión de vigencia laboral asociada a CU-16 requiere delimitar responsabilidades en PV-013. Queda pendiente integrar las fichas individuales.
+Los modelos apoyan la validación. Cada integrante revisa las vistas de su módulo. La receta desde la evaluación se propone como variante de CU-03. La gestión de vigencia laboral asociada a CU-16 requiere delimitar responsabilidades en PV-013. Se integran las [fichas CU-01 a CU-05](Casos%20de%20uso%20de%20historia%20clínica%20ocupacional.md) y la [secuencia 06](06%20Secuencia%20de%20evaluación%20ocupacional%20y%20certificado%20de%20aptitud.svg). La secuencia comienza con la selección del expediente existente. Si falta, se aplica CU-02 antes de iniciar la evaluación. Queda pendiente integrar CU-06 a CU-17.
 
 ## Requisitos funcionales
 

@@ -1,0 +1,98 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+hide footbox
+title 06 Secuencia de evaluación ocupacional y certificado de aptitud\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
+actor "Médica ocupacional" as M
+participant "Interfaz clínica" as UI
+participant "Sesión y permisos" as P
+participant "Evaluación ocupacional" as E
+participant "Documentos" as D
+participant "Persistencia" as DB
+== CU-01 y CU-03 · Apertura de la periódica ==
+M -> UI : Seleccionar expediente\ne iniciar periódica
+UI -> E : Solicitar evaluación del expediente seleccionado
+E -> P : Verificar sesión y permisos
+P --> E : Resultado e identidad
+break Acceso denegado
+E --> UI : Rechazar la operación sin datos clínicos
+UI --> M : Informar denegación
+end
+E -> DB : Registrar acceso y leer identificación y puesto
+DB --> E : Datos disponibles del expediente
+E --> UI : Precargar identificación y puesto
+UI --> M : Mostrar FEMO sin copiar\nla valoración anterior
+opt CU-04 · La médica solicita consultar una evaluación anterior
+M -> UI : Elegir evaluación previa
+UI -> E : Solicitar el evento del mismo expediente
+E -> P : Verificar permiso de lectura
+P --> E : Resultado de acceso
+alt Lectura autorizada
+E -> DB : Consultar evento y registrar acceso
+DB --> E : Evaluación anterior
+E --> UI : Devolver historial de solo lectura
+UI --> M : Mostrar sin alterar el FEMO
+else Lectura denegada
+E --> UI : Denegar sin devolver el evento
+UI --> M : Mantener el FEMO actual
+end
+end
+== CU-03 · Valoración actual y cierre ==
+M -> UI : Confirmar puesto y registrar\nhallazgos, diagnóstico y aptitud
+M -> UI : Solicitar cierre
+UI -> E : Enviar valoración actual para cierre
+E -> P : Validar permiso de cierre
+P --> E : Resultado y profesional
+break Sin permiso o datos incompletos
+E --> UI : Denegar o indicar campos pendientes
+UI --> M : Sin cierre ni certificado
+end
+E -> DB : Guardar cierre, conclusión, fecha y autoría. Auditar
+DB --> E : Resultado del guardado
+break Cierre sin confirmar
+E --> UI : Detener la emisión y solicitar verificación
+UI --> M : Mostrar estado sin confirmar
+end
+E --> UI : Confirmar cierre e identificar la periódica
+UI --> M : Habilitar solicitud de aptitud
+== CU-05 · Emisión desde la evaluación cerrada ==
+M -> UI : Solicitar certificado de aptitud
+UI -> D : Consultar autorización para la periódica seleccionada
+D -> P : Verificar permiso de emisión
+P --> D : Resultado e identidad profesional
+break Emisión no autorizada
+D --> UI : Rechazar solicitud sin exponer datos clínicos
+UI --> M : Informar denegación
+end
+D --> UI : Solicitar confirmación del evento
+UI --> M : Mostrar evaluación elegida
+M -> UI : Confirmar evaluación
+UI -> D : Consultar evento seleccionado
+D -> DB : Leer evento cerrado,\npersona y profesional
+DB --> D : Estado y datos del evento
+break Evento sin cierre válido o plantilla no disponible
+D --> UI : Bloquear emisión e indicar causa
+UI --> M : Certificado no emitido
+end
+D --> UI : Presentar datos de la evaluación cerrada
+UI --> M : Mostrar datos para revisión
+M -> UI : Solicitar generación
+UI -> D : Generar certificado con plantilla validada
+break Error de generación
+D --> UI : Conservar cierre e informar fallo
+UI --> M : Certificado no generado
+end
+D -> DB : Vincular certificado generado\nal evento y auditar
+DB --> D : Resultado de la vinculación
+alt Emisión confirmada
+D --> UI : Entregar certificado con la conclusión actual
+UI --> M : Mostrar certificado de aptitud
+else Fallo de vinculación
+D --> UI : Conservar cierre y verificar antes de reintentar
+UI --> M : Emisión sin confirmar
+end
+legend
+CU-01, CU-03, CU-04 y CU-05 · RF-013, RF-018 a RF-021 y RF-031 · CA-06
+CU-02 precede al flujo si falta el expediente. La receta se trata en CU-03, variante 6a.
+endlegend
+@enduml
