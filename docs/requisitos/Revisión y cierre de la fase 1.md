@@ -1,7 +1,26 @@
 # Revisión y cierre de la fase 1
 
 **Sistema Web de Gestión Médica Ocupacional · UTEQ**
-**16 de diciembre de 2026 · ERS v0.2 · Cierre pendiente de decisión del equipo**
+**16 de diciembre de 2026 · ERS v0.3 para validación · Cierre pendiente de decisión del equipo**
+
+## Seguimiento de las correcciones de la versión 0.3
+
+La [ERS vigente](levantamiento-uteq.tex) y la [matriz](Matriz%20de%20trazabilidad.md) incorporan los ajustes documentales. Los hallazgos de la sección 2 describen la versión 0.2 y se conservan como antecedente.
+
+| Referencia | Avance documental | Próxima decisión |
+|---|---|---|
+| H01 | Se separaron los criterios de cuenta y de vínculo laboral. | Acordar responsables de altas y bajas en PV-013. |
+| H02 | RF-031, RN-005 y CA-11 exigen un único evento por receta. | Revisar CU-03 y CU-08 con Herrera. El diagrama 11 sigue pendiente de ajuste según PV-012. |
+| H03 | CA-16 diferencia personas y consultas con el ejemplo de la sección 3. | Validar indicadores en PV-015. |
+| H04 | CA-17 expresa un permiso sin presuponer un rol estadístico independiente. | Acordar roles y campos en PV-007, PV-008 y PV-011. |
+| H05 | CA-06 cubre la emisión de aptitud. El diagrama 03 identifica la reanudación como propuesta. | Validar guardado parcial, cierre y plantilla en PV-001 y PV-002. |
+| H06 | Se alineó la ficha con RF-008 y se delimitó CA-18. | Confirmar excepciones de identidad en PV-014. |
+| H07 | PV-006 recoge las preguntas sobre vencimiento, reprogramación y alertas. | Acordar reglas antes de completar CA-12. |
+| H08 | Se distinguen evaluación, seguimiento e informe. | Recorrer reintegro y retiro con la médica en PV-001 y PV-002. |
+| H09 | PV-011 incorpora versiones y documentos emitidos. | Acordar quién corrige y el procedimiento autorizado. |
+| H10 | Se distinguen puesto, vínculo y control en la ERS. | Integrar el modelo compartido cuando se acuerden vigencia y simultaneidad en PV-013. |
+
+### Alcance de la revisión original
 
 El levantamiento permite preparar la validación por módulos. Se recomienda que el equipo acepte esta versión como base de trabajo una vez que revise los hallazgos y registre cómo tratará cada uno. La tutora laboral y los responsables institucionales aún deben validar el alcance de la primera entrega.
 
@@ -14,13 +33,13 @@ Se revisó la versión [a58622c](https://github.com/aldhair00/Sistema-medico-ocu
 | [ERS en LaTeX](levantamiento-uteq.tex) | Se revisaron introducción, alcance, actores, requisitos, reglas, datos, restricciones, MVP, aceptación, aprobación y apéndices. Hay 40 RF de prioridad alta y 10 de prioridad media. Las prioridades son propuestas. |
 | [Matriz de trazabilidad](Matriz%20de%20trazabilidad.md) | Una fila por cada uno de los 50 RF, 16 RNF y 10 RN. Coinciden las referencias entre los 50 RF y los 18 escenarios en ambos sentidos. Hay 17 casos de uso identificados y 15 decisiones abiertas. |
 | [Registro de levantamiento](requirements.md) y [primer flujo](ficha-inicial.md) | Se distinguieron las síntesis de entrevistas, los modelos aportados y las propuestas del equipo. La fecha de la entrevista F5 sigue sin confirmar. |
-| [Glosario](../../GLOSSARY.md) y modelos de apoyo | Se contrastaron la apertura, la evaluación periódica, la consulta y el origen de los documentos. Los diagramas son borradores. Las 17 fichas detalladas siguen pendientes de integración. |
+| [Glosario](../../GLOSSARY.md) y modelos de apoyo | Se contrastaron la apertura, la evaluación periódica, la consulta y el origen de los documentos. Los diagramas se utilizaron como material de revisión. Las 17 fichas detalladas siguen pendientes de integración. |
 
 **Límites de la revisión.** Se usaron los registros versionados de las fuentes. Las transcripciones privadas y los modelos originales no se cotejaron de nuevo. Se comprobó la estructura del fuente LaTeX y sus referencias locales. Falta compilar y revisar visualmente el PDF. Los escenarios describen comportamientos esperados y siguen sin ejecutarse. Las referencias ISO de la ERS orientan la revisión de trazabilidad, calidad y seguridad. Queda fuera de esta revisión certificar conformidad.
 
-## 2. Hallazgos para la revisión conjunta
+## 2. Hallazgos originales de la ERS v0.2
 
-Los identificadores H sirven para registrar el acuerdo del equipo. Las propuestas siguientes no modifican la ERS. Antes del cierre interno, conviene decidir qué se corrige primero y qué se lleva a validación con un responsable.
+Los identificadores H sirven para registrar el acuerdo del equipo. Los avances posteriores se registran al inicio del documento. Antes del cierre interno, conviene decidir qué se corrige primero y qué se lleva a validación con un responsable.
 
 | ID | Evidencia y riesgo | Acción propuesta y responsable |
 |---|---|---|
@@ -28,7 +47,7 @@ Los identificadores H sirven para registrar el acuerdo del equipo. Las propuesta
 | H02 | RF-028, RF-031, RN-005 y CA-11 permiten una receta desde la evaluación. El [diagrama 11](../arquitectura/modelo-datos/11%20Diagrama%20de%20clases%20UML.puml) obliga a asociar cada receta con una atención diaria. | Calderón y Herrera describen la variante en CU-03 y la distinguen de CU-08. Cada receta debe identificar un solo evento de origen. Confirmar inclusión en PV-012 antes de ajustar el modelo. |
 | H03 | CA-16 cuenta identificadores distintos de consultas al filtrar por diagnóstico. RF-048 pide personas distintas. Con dos consultas de una persona el resultado puede duplicarse. | Zambrano propone el ejemplo de la sección 3 y valida la unidad de recuento de cada indicador en PV-015. |
 | H04 | CA-17 presupone un perfil estadístico que la sección de actores aún no define. RF-005, RF-048, RF-050 y RN-010 distinguen acceso clínico, agregación y exportación. | Herrera y Zambrano preparan una tabla por rol, operación, destinatario y campos visibles. Validar si ese perfil existe o si corresponde a un permiso de otro rol en PV-007, PV-008 y PV-011. |
-| H05 | El [diagrama 03](Diagrama%20de%20actividades%20de%20evaluación%20periódica.svg) cita v0.1 e incluye guardar y reanudar un borrador. RF-013 y CA-06 cubren precarga e historial, sin especificar la reanudación. CA-09 prueba el cierre de una inicial. | Calderón consulta si se requiere borrador, quién lo retoma y qué impide cerrar. Extender el recorrido periódico hasta la emisión de aptitud y validar el formato en PV-001 y PV-002. |
+| H05 | El [diagrama 03](Diagrama%20de%20actividades%20de%20evaluación%20periódica.svg) cita v0.1 e incluye guardar y reanudar una evaluación incompleta. RF-013 y CA-06 cubren precarga e historial, sin especificar la reanudación. CA-09 prueba el cierre de una inicial. | Calderón consulta si se requiere guardado parcial, quién lo retoma y qué impide cerrar. Extender el recorrido periódico hasta la emisión de aptitud y validar el formato en PV-001 y PV-002. |
 | H06 | RF-008 propone cuatro datos de apertura. La ficha inicial conserva la pregunta sobre mínimos. RF-010 y CA-01 no resuelven documento ausente, cambio de documento o identidad dudosa. | Calderón conserva el alta manual como propuesta y separa excepciones. Acordar en PV-014 cómo distinguir homónimos y quién resuelve discrepancias. Un fallo de búsqueda debe distinguirse de cero coincidencias. |
 | H07 | RF-035 y CA-12 cubren controles futuros y vencidos. Falta decidir qué ocurre hoy, cómo se reprograma y cuándo deja de aparecer una alerta. | Zambrano prepara ejemplos con una fecha de referencia fija y conserva la fecha anterior en la propuesta de reprogramación. Consultar canal y destinatario en PV-006. |
 | H08 | RF-020 deja abiertos los tipos de evaluación. RF-037 incluye reintegro dentro del seguimiento. Existe riesgo de registrar dos veces el mismo evento. | Calderón y Zambrano distinguen evaluación, seguimiento e informe. Pedir un ejemplo de reintegro y otro de retiro, con sus formularios y vínculos, en PV-001 y PV-002. |
@@ -73,7 +92,7 @@ El antecedente compartido corresponde a dos personas. Para comprobar el filtro d
 
 | Paso | Evidencia esperada | Estado |
 |---|---|---|
-| Verificar inventario y referencias | ERS v0.2 y matriz de la versión revisada | Comprobado |
+| Verificar inventario y referencias | ERS v0.3 y matriz de la versión revisada | Comprobado |
 | Revisar el PDF | Portada, índice, tablas sin recortes, escenarios y aprobación legibles | Pendiente |
 | Revisar hallazgos por módulo | Acuerdo por H01 a H10 con responsable, corrección o traslado a validación | Pendiente |
 | Acordar versión de trabajo | Fecha, versión y decisión conjunta de los tres integrantes | Pendiente |

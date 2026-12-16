@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1306" viewBox="0 0 1100 1306" role="img" aria-labelledby="titulo descripcion" font-family="Arial, sans-serif" stroke="#111" stroke-width="1.6">
-<title id="titulo">Evaluación ocupacional periódica</title><desc id="descripcion">Diagrama de actividades con carriles de la médica y el sistema. Permite consultar el historial, guardar borrador, corregir datos, cerrar y generar el certificado.</desc>
+<title id="titulo">Evaluación ocupacional periódica</title><desc id="descripcion">Diagrama de actividades con carriles de la médica y el sistema. Permite consultar el historial, proponer el guardado parcial, corregir datos, cerrar y generar el certificado.</desc>
 <rect width="1100" height="1306" fill="white" stroke="none"/>
 <rect x="14" y="14" width="1072" height="1250" rx="0" fill="#fff"/>
 <path d="M14 54H608L624 38V14" fill="none" />
 <text x="29" y="41" stroke="none" fill="#111" text-anchor="start" font-size="20" font-weight="700">act   Evaluación ocupacional periódica</text>
 <text x="15" y="1291" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">UTEQ  /  Sistema de Gestión Médica Ocupacional</text>
-<text x="1085" y="1291" stroke="none" fill="#111" text-anchor="end" font-size="15" font-weight="400">Borrador para revisión  ·  13 de diciembre de 2026</text>
+<text x="1085" y="1291" stroke="none" fill="#111" text-anchor="end" font-size="15" font-weight="400">Versión para validación · 16 de diciembre de 2026</text>
 <path d="M14 92H1086 M550 54V1216" fill="none" />
 <text x="278" y="79" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="700">Médica ocupacional</text>
 <text x="816" y="79" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="700">Sistema</text>
@@ -38,14 +38,14 @@
 <path d="M298 585l22 15 -22 15 -22 -15Z" fill="#fff" />
 <path d="M320 600 L800 600 L800 631" fill="none" />
 <path d="M795 620 L800 631 L805 620" fill="none" />
-<text x="455" y="587" stroke="none" fill="#111" text-anchor="middle" font-size="16" font-weight="400">[guardar como borrador]</text>
+<text x="455" y="587" stroke="none" fill="#111" text-anchor="middle" font-size="16" font-weight="400">[guardado por validar]</text>
 <rect x="655" y="631" width="290" height="51" rx="13" fill="#fff"/>
 <text x="800" y="662.5" stroke="none" fill="#111" text-anchor="middle" font-size="18" font-weight="400">Guardar evaluación pendiente</text>
 <path d="M800 682 L800 705" fill="none" />
 <path d="M795 694 L800 705 L805 694" fill="none" />
 <circle cx="800" cy="717" r="12" fill="#fff"/>
 <circle cx="800" cy="717" r="7" fill="#111"/>
-<text x="822" y="722" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">Reanudable desde el expediente</text>
+<text x="822" y="722" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">Reanudación sujeta a PV-001</text>
 <path d="M298 615 L298 655" fill="none" />
 <path d="M293 644 L298 655 L303 644" fill="none" />
 <text x="306" y="642" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">[solicitar cierre]</text>
@@ -88,5 +88,5 @@
 <text x="108" y="1126" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">La evaluación anterior permanece intacta.</text>
 <text x="108" y="1147" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">La valoración y el certificado corresponden</text>
 <text x="108" y="1168" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">a la evaluación periódica actual.</text>
-<text x="32" y="1249" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">ERS v0.1  /  RF-013, RF-018 a RF-020 y CA-06</text>
+<text x="32" y="1249" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">ERS v0.3  /  RF-013, RF-018 a RF-020, RF-031 y CA-06</text>
 </svg>

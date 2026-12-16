@@ -31,8 +31,8 @@
   {\large Proyecto de prácticas preprofesionales\par}
 
   \vfill
-  {\bfseries ERS v0.2\par}
-  Borrador para revisión de la tutora laboral\par
+  {\bfseries ERS v0.3\par}
+  Versión para validación con el Departamento Médico\par
   \vspace{0.35cm}
   16 de diciembre de 2026\par
   \vspace*{0.6cm}
@@ -54,7 +54,7 @@ Esta Especificación de Requisitos de Software (ERS) documenta lo que debe hacer
 El sistema reúne tres áreas alrededor del expediente de cada persona: historia clínica y evaluaciones ocupacionales, atención médica diaria, y vigilancia y seguimiento. La sección siguiente detalla las funciones, exclusiones e integraciones condicionadas. Queda por confirmar qué población recibe cada tipo de atención y qué formatos corresponde utilizar al emitir los documentos médicos.
 
 \subsection{Fuentes y estado de la especificación}
-La ERS se apoya en las transcripciones de las conversaciones con la doctora, el contexto maestro del proyecto y los modelos de documentos médicos entregados. La versión 0.2 conserva los identificadores de la versión 0.1. La matriz de trazabilidad vincula cada requisito y regla con su origen, el proceso afectado y una verificación propuesta. La revisión del equipo y la aprobación institucional siguen pendientes. Los apéndices identifican las fuentes y presentan escenarios de verificación para revisión.
+La ERS se apoya en las transcripciones de las conversaciones con la doctora, el contexto maestro del proyecto y los modelos de documentos médicos entregados. La versión 0.3 conserva los identificadores y las prioridades de la versión 0.2. La matriz de trazabilidad vincula cada requisito y regla con su origen, el proceso afectado y una verificación propuesta. La revisión del equipo y la aprobación institucional siguen pendientes. Los apéndices identifican las fuentes y presentan escenarios de verificación para revisión.
 
 La introducción y el enfoque de trazabilidad toman como referencia la \href{https://github.com/gleiston-guerrero/Asignaturas/blob/main/RequirementsEngineering/2026\%20SPA/Guias_Rubricas_ISR401_SPA2026-2027/Guia_Rubrica_TA-PFC-E3_ERS_Modelos_Trazabilidad.tex}{guía TA-PFC-E3 de Ingeniería de Requerimientos de la UTEQ}, basada en ISO/IEC/IEEE 29148:2018. Este enfoque permite vincular la evidencia de origen con el requisito y, cuando estén disponibles, con el modelo y la prueba de aceptación.
 \section{Alcance del sistema}
@@ -183,7 +183,7 @@ RF-027 & Permitir seleccionar medicamentos desde un catálogo actualizable. & Al
 RF-028 & Generar la receta cuando el profesional indique tratamiento en una consulta o evaluación ocupacional. Identificar el evento de origen. & Alta \\
 RF-029 & Emitir el certificado médico de la consulta seleccionada con los datos registrados en esa atención. & Alta \\
 RF-030 & Consultar el historial cronológico de atenciones, diagnósticos y tratamientos. & Alta \\
-RF-031 & Vincular cada receta y certificado con la persona, el profesional y la consulta o evaluación que lo originó. & Alta \\
+RF-031 & Asociar cada documento emitido con la persona, el profesional y un único evento de origen. La receta procede de una consulta o de una evaluación. El certificado médico corresponde a la consulta y el de aptitud a la evaluación ocupacional. & Alta \\
 \end{longtable}
 \subsection{Vigilancia y seguimiento médico}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
@@ -290,7 +290,7 @@ RN-001 & Un paciente podrá tener múltiples atenciones, evaluaciones e informes
 RN-002 & Cada atención médica deberá identificar al profesional responsable. \\
 RN-003 & La desactivación de un usuario no eliminará los registros históricos realizados por él. \\
 RN-004 & Los usuarios sin permisos clínicos no podrán consultar información médica confidencial. \\
-RN-005 & Una receta o certificado deberá asociarse a su paciente, profesional y atención o evaluación correspondiente. \\
+RN-005 & Cada receta o certificado identifica a una persona, al profesional responsable y a un único evento de origen según RF-031. \\
 RN-006 & Las fechas de controles médicos serán establecidas por el profesional autorizado. \\
 RN-007 & Los catálogos de diagnósticos y medicamentos podrán utilizarse como apoyo, pero no sustituirán el criterio médico. \\
 RN-008 & Los formularios oficiales deberán conservar los datos exigidos por la normativa aplicable. \\
@@ -301,12 +301,14 @@ RN-010 & Los informes compartidos con otras áreas deberán respetar las autoriz
 Entidades conceptuales identificadas:
 
 \begin{itemize}
-\item Usuario; rol y permiso; paciente o servidor; información laboral; puesto de trabajo.
+\item Persona, cuenta de usuario, rol, permiso, vínculo laboral con fechas de vigencia y puesto de trabajo.
 \item Expediente clínico; evaluación ocupacional; atención médica; antecedente clínico; diagnóstico.
 \item Medicamento; tratamiento; examen médico; documento adjunto; receta; certificado.
-\item Seguimiento; alerta; informe ocupacional; factor y evaluación de riesgo; registro de auditoría.
+\item Caso de seguimiento, control programado, alerta, informe ocupacional, factor de riesgo, evaluación de riesgo y registro de auditoría.
 \end{itemize}
 Esta relación de entidades no constituye todavía el diseño final de tablas de PostgreSQL. Las cardinalidades, claves y reglas de integridad se definirán en el modelo de datos.
+
+Un expediente reúne los eventos de una persona. El puesto identifica la actividad laboral y el vínculo registra el período en que la persona la desempeña. El control programado pertenece a un caso de seguimiento. La evaluación ocupacional registra la valoración de un evento y el informe comunica los resultados del seguimiento. En un reintegro se deberá confirmar qué registros se requieren y cómo se relacionan para evitar duplicar la misma valoración (PV-001 y PV-002).
 
 \section{Restricciones y dependencias}
 \subsection{Restricciones del proyecto}
@@ -358,6 +360,9 @@ La revisión con el Departamento Médico deberá determinar si la primera entreg
 \subsection{Cambios de la versión 0.2}
 Se consolidan el registro manual y la reutilización de datos del FEMO. Se precisa el origen de recetas y certificados, la autoría de los informes y la vigencia del vínculo laboral. RF-048 pasa de prioridad media a alta como propuesta. Se incorporan PV-013 a PV-015 y los escenarios CA-07 a CA-18. La matriz de trazabilidad del repositorio identifica las verificaciones de calidad y las decisiones abiertas.
 
+\subsection{Cambios de la versión 0.3}
+Se distinguen el estado de la cuenta y la vigencia laboral. Se precisa el evento que origina cada documento. CA-06 incluye el cierre de la periódica y CA-16 separa el recuento de personas del de consultas. Se conservan las quince decisiones abiertas para validación. Los modelos de apoyo se revisan por módulo.
+
 \section{Criterios generales de aceptación}
 La primera versión será candidata a aceptación cuando:
 
@@ -368,7 +373,8 @@ La primera versión será candidata a aceptación cuando:
 \item Las recetas y certificados puedan generarse con los datos correctos.
 \item Se pueda programar y consultar al menos un seguimiento médico.
 \item Las operaciones mantengan la identificación del usuario responsable.
-\item La desactivación de un empleado no elimine sus atenciones históricas.
+\item La desactivación de una cuenta impida nuevos accesos y conserve la autoría de los registros previos (CA-07 y CA-08).
+\item El fin de un vínculo laboral conserve el expediente y su historial. El estado de la cuenta de acceso se gestiona por separado (CA-15).
 \item Los usuarios sin autorización no puedan consultar información clínica.
 \item Los formularios, procesos y documentos implementados sean revisados por la tutora laboral.
 \item Las pruebas funcionales y de seguridad previstas sean satisfactorias.
@@ -387,20 +393,20 @@ La aceptación definitiva requerirá criterios específicos, medibles y verifica
 \endhead
 \bottomrule
 \endlastfoot
-PV-001 & Ficha periódica & Determinar qué debe conservarse como evaluación periódica oficial y qué puede registrarse como atención posterior. \\
-PV-002 & Formatos médicos & Obtener y aprobar los modelos definitivos de FEMO, recetas y certificados. \\
+PV-001 & Ficha periódica & Distinguir periódica, consulta y seguimiento. Confirmar guardado parcial, reanudación, responsable y condiciones de cierre. Delimitar reintegro y retiro. \\
+PV-002 & Formatos médicos & Validar plantillas de FEMO, recetas y certificados, incluidos los documentos que correspondan en reintegro y retiro. \\
 PV-003 & Integraciones & Confirmar si existen mecanismos autorizados de consulta a SGA, Talento Humano o Registro Civil. \\
 PV-004 & Catálogos & Definir fuentes y mantenimiento de los catálogos de diagnósticos y medicamentos. \\
 PV-005 & Matriz de riesgos & Validar la metodología de evaluación y los niveles de riesgo utilizados. \\
-PV-006 & Alertas & Definir si serán avisos dentro del sistema o también notificaciones externas. \\
+PV-006 & Alertas & Acordar el estado del control el día previsto, el vencimiento, la reprogramación, el fin de la alerta, el canal y los destinatarios. \\
 PV-007 & Envío de informes & Determinar destinatarios, autorizaciones y mecanismo de envío. \\
-PV-008 & Usuarios & Confirmar quién administrará las cuentas y quiénes podrán acceder a la aplicación. \\
+PV-008 & Usuarios & Confirmar quién administra cuentas y qué permisos corresponden a cada rol. Determinar si la consulta estadística requiere un perfil propio. \\
 PV-009 & Datos históricos & Definir si se cargarán registros seleccionados de 2026 para el piloto. \\
 PV-010 & Infraestructura & Establecer servidor, respaldos, almacenamiento, disponibilidad y responsables de operación. \\
-PV-011 & Protección de datos & Validar política de conservación, acceso, rectificación y tratamiento de datos médicos. \\
+PV-011 & Protección de datos & Validar conservación, acceso y tratamiento. Acordar quién corrige registros cerrados, cómo conservar versiones y qué hacer con documentos ya emitidos. \\
 PV-012 & Priorización & Aprobar qué funcionalidades estarán terminadas en la primera entrega. \\
 PV-013 & Vínculo laboral & Definir quién acredita altas y bajas, fechas efectivas, reingresos y cómputo de vínculos simultáneos. \\
-PV-014 & Población & Confirmar servicios por grupo de la UTEQ, atención previa al ingreso, identificación alternativa y manejo de documentos ausentes. \\
+PV-014 & Población & Confirmar servicios por grupo, atención previa al ingreso y datos mínimos de RF-008. Resolver documento ausente o sustituido, homónimos e identidad dudosa. \\
 PV-015 & Reportes & Confirmar prioridad de RF-048, filtros, definición de persona única y permisos de consulta nominal y exportación. \\
 \end{longtable}
 
@@ -434,19 +440,19 @@ Estos escenarios describen resultados esperados con datos sintéticos. Están pe
   \item[CA-03 --- RF-013, RF-018 y RF-028 a RF-031] Una consulta y una evaluación de la misma persona reutilizan la identificación. Cada documento queda asociado al evento que lo originó y usa la plantilla aprobada para ese evento.
   \item[CA-04 --- RF-016 y RNF-004] Un usuario autorizado puede adjuntar y recuperar una fotografía de examen desde el registro correspondiente. Un usuario sin permiso recibe una denegación de acceso.
   \item[CA-05 --- RF-008 a RF-011] Una persona acude a una evaluación de ingreso, carece de expediente y todavía no figura en el SGA. Con las integraciones externas deshabilitadas, un usuario autorizado guarda solo el tipo y número de documento y los nombres y apellidos tal como constan en el documento presentado. Al buscarla de nuevo por su documento, aparece un único expediente con los datos guardados. Los datos laborales se pueden completar después al preparar la evaluación.
-  \item[CA-06 --- RF-013, RF-019 y RF-020] Una persona tiene un expediente con datos de identificación, un puesto de trabajo registrado y una evaluación inicial. Al abrir su evaluación periódica, el FEMO muestra automáticamente los datos de identificación y el puesto para revisión. Los campos de hallazgos, diagnóstico y aptitud de la nueva evaluación se abren sin copiar los valores de la evaluación inicial. Al registrar la valoración actual, ambas evaluaciones quedan disponibles por separado.
+  \item[CA-06 --- RF-013, RF-018 a RF-020 y RF-031] Una persona tiene un expediente con datos de identificación, un puesto de trabajo registrado y una evaluación inicial. Al abrir su evaluación periódica, el FEMO muestra automáticamente los datos de identificación y el puesto para revisión. Los campos de hallazgos, diagnóstico y aptitud de la nueva evaluación se abren sin copiar los valores de la evaluación inicial. Al registrar la valoración actual, ambas evaluaciones quedan disponibles por separado. Antes del cierre se impide emitir la aptitud. Tras cerrar la periódica y solicitar su certificado, este muestra la conclusión actual, identifica a la persona y a la profesional y queda asociado solo a la periódica. La inicial permanece intacta.
   \item[CA-07 --- RF-001 a RF-005] El administrador crea una cuenta con un rol sin acceso clínico. La persona inicia sesión, recibe una denegación al abrir un expediente y cierra sesión. Al volver a la pantalla anterior, la sesión sigue cerrada. Tras desactivar la cuenta, se rechaza un nuevo inicio de sesión.
   \item[CA-08 --- RF-004, RF-006, RF-007 y RF-021] Una profesional abre y corrige un registro de prueba. Al desactivar su cuenta, la auditoría conserva la identidad, la fecha, el acceso, el cambio y su motivo. La corrección permite consultar la versión previa y mantiene la autoría original.
   \item[CA-09 --- RF-012 a RF-018, RF-020 y RF-021] La médica registra una evaluación inicial con antecedentes personales, familiares y ocupacionales, signos, examen físico, un adjunto y un diagnóstico CIE-10. Antes del cierre se impide emitir la aptitud. Al cerrar, el certificado reproduce la conclusión de esa evaluación y los datos de la persona y la profesional según el formato validado.
   \item[CA-10 --- RF-022 a RF-031] En una segunda consulta del mismo expediente se registran signos, motivo, enfermedad actual, evolución y diagnóstico CIE-10. Al actualizar el catálogo se puede elegir un medicamento nuevo. La médica confirma el tratamiento y las recomendaciones, emite receta y certificado médico. El historial ordena las consultas por fecha y conserva los diagnósticos, tratamientos y documentos de cada una.
-  \item[CA-11 --- RF-028 y RF-031] Al indicar tratamiento durante una evaluación se emite una receta vinculada a esa evaluación, sin crear una consulta diaria adicional. Sin indicación de tratamiento, la evaluación puede cerrarse sin receta.
+  \item[CA-11 --- RF-028 y RF-031] Cuando la médica indica tratamiento y solicita una receta durante una evaluación, la receta identifica a la persona, a la profesional y solo a esa evaluación. El número de consultas diarias permanece igual. Sin indicación de tratamiento, la evaluación puede cerrarse sin receta.
   \item[CA-12 --- RF-032 a RF-036] La médica abre un caso con motivo, antecedentes, evaluación, diagnóstico y recomendaciones. Programa dos controles. En la fecha de revisión, el control futuro figura pendiente y el anterior sin atender figura vencido. Registrar el resultado y la evolución retira del listado pendiente el control atendido y conserva el otro.
   \item[CA-13 --- RF-033 y RF-036 a RF-039] En un reintegro, la médica registra la evolución y la adaptación laboral. Al consultar el informe guardado desde el expediente, coinciden los datos de la persona y los textos de valoración, pronóstico y recomendaciones que escribió la médica.
   \item[CA-14 --- RF-040 a RF-044] Se asocia un puesto al vínculo de un servidor y se registra un peligro, factor, nivel y medida de control. Un perfil autorizado consulta la matriz actualizada y la versión anterior. Un perfil sin permiso no accede a la matriz.
   \item[CA-15 --- RF-041] Dos servidores tienen un vínculo vigente cada uno. En una fecha posterior al fin de uno de los vínculos, el recuento de activos pasa de dos a uno. Ambos expedientes conservan el historial. El fin del vínculo no cambia por sí mismo el estado de una cuenta de acceso.
-  \item[CA-16 --- RF-045 a RF-049] Dos personas de una dependencia comparten un antecedente y suman tres consultas del mes, dos con el diagnóstico A y una con B. Una cuarta consulta queda fuera del período. El reporte muestra tres atenciones, dos personas con ese antecedente y A como diagnóstico más frecuente. Al filtrar por diagnóstico, el recuento de personas coincide con los identificadores distintos de las consultas seleccionadas. Los subtotales por sexo y tipo de paciente suman tres atenciones al agrupar por cada dimensión.
-  \item[CA-17 --- RF-005, RF-048 y RF-050] Con los datos de CA-16, el perfil de estadísticas ve los totales y exporta solo campos agregados autorizados. La médica con permiso nominal identifica a las dos personas. Si carece de permiso de exportación nominal, se deniega esa descarga.
-  \item[CA-18 --- RF-008 y RF-010] Al omitir el número de documento obligatorio, el formulario identifica el campo pendiente y conserva el resto de los datos. Al completar el número y repetir el envío, existe un único expediente para ese tipo y número de documento.
+  \item[CA-16 --- RF-045 a RF-049] En una dependencia, dos personas comparten un antecedente. Durante el mes, la primera tiene dos consultas con diagnóstico A y la segunda una con B. Una consulta adicional con A queda fuera del mes y otra pertenece a otra dependencia. Al filtrar por mes y dependencia se obtienen tres atenciones, dos personas con el antecedente y A como diagnóstico más frecuente. El filtro A devuelve dos consultas de una persona y el filtro B una consulta de una persona. Se cuentan identificadores de persona distintos para personas e identificadores de consulta distintos para atenciones. Sin filtrar por diagnóstico, los subtotales por sexo y por tipo de paciente suman tres atenciones en cada agrupación.
+  \item[CA-17 --- RF-005, RF-048 y RF-050] Con los datos de CA-16, un usuario con permiso estadístico y sin permiso nominal ve los totales y exporta solo campos agregados autorizados. La médica con permiso nominal identifica a las dos personas. Si carece de permiso de exportación nominal, se deniega esa descarga.
+  \item[CA-18 --- RF-008 y RF-010] Al omitir el número de documento obligatorio, el formulario identifica el campo pendiente y conserva el resto de los datos. Al completar el número y repetir el envío, existe un único expediente para ese tipo y número de documento. El procedimiento excepcional ante una persona sin documento queda sujeto a PV-014.
 \end{description}
 
 \section{Referencias ISO}

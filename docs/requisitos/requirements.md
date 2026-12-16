@@ -1,6 +1,6 @@
 # Requisitos del sistema médico ocupacional de la UTEQ
 
-**Estado** · Borrador del 16 de diciembre de 2026 · [ERS v0.2](levantamiento-uteq.tex) · [Matriz de trazabilidad](Matriz%20de%20trazabilidad.md). El equipo informó de una reunión de validación con la doctora. Falta recoger los acuerdos por requisito y confirmar el alcance aprobado.
+**Estado** · Versión para validación del 16 de diciembre de 2026 · [ERS v0.3](levantamiento-uteq.tex) · [Matriz de trazabilidad](Matriz%20de%20trazabilidad.md). El equipo informó de una reunión de validación con la doctora. Falta recoger los acuerdos por requisito y confirmar el alcance aprobado.
 
 ## Problema y fuentes
 
@@ -39,7 +39,7 @@ El [análisis del primer flujo](ficha-inicial.md) relaciona estos escenarios con
 
 ## Revisión de la maqueta y los requisitos · F5
 
-Las referencias de línea corresponden a la transcripción recibida. Se registran comentarios sobre la maqueta y propuestas para revisar la [ERS v0.1](levantamiento-uteq.tex). La aprobación del alcance y las prioridades sigue pendiente.
+Las referencias de línea corresponden a la transcripción recibida. Se registran comentarios sobre la maqueta y propuestas para revisar la ERS v0.1. La [versión vigente](levantamiento-uteq.tex) incorpora las precisiones registradas. La aprobación del alcance y las prioridades sigue pendiente.
 
 | Tema y líneas de F5 | Evidencia de la entrevista | Implicación para la revisión |
 |---|---|---|
@@ -70,6 +70,7 @@ Las referencias de línea corresponden a la transcripción recibida. Se registra
 | 2026-12-12 | Se cotejaron EXP-01 a EXP-04 con la ERS y las transcripciones. Se separó la apertura del expediente de la evaluación de ingreso. | [Primer flujo](ficha-inicial.md) y [glosario](../../GLOSSARY.md). Pendientes los acuerdos sobre población, identificación, campos mínimos, perfiles y lugares de acceso. |
 | 2026-12-12 | Se contrastó F5 con el primer flujo y la ERS v0.1. | Pendientes la fecha de la entrevista, las reglas de vigencia laboral, la prioridad de RF-048 y las plantillas definitivas. |
 | 2026-12-16 | Se consolidó la ERS v0.2 con 18 escenarios y se trazaron 50 RF, 16 RNF y 10 RN. | [Matriz de trazabilidad](Matriz%20de%20trazabilidad.md). Pendientes la revisión del equipo y la validación de PV-001 a PV-015 con los responsables. |
+| 2026-12-16 | ERS v0.3. Se separaron cuenta y vínculo laboral, se precisó el origen de los documentos y se corrigió el ejemplo estadístico. CA-06 incluye la emisión de aptitud de la periódica. | [Seguimiento de H01 a H10](Revisión%20y%20cierre%20de%20la%20fase%201.md). Pendientes la decisión del equipo, el contraste de modelos y los acuerdos institucionales. |
 
 Este registro respalda la evidencia de prácticas. Las horas se incorporarán a partir del tiempo efectivamente registrado.
 

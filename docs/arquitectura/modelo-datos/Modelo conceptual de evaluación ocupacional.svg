@@ -5,7 +5,7 @@
 <path d="M14 54H608L624 38V14" fill="none" />
 <text x="29" y="41" stroke="none" fill="#111" text-anchor="start" font-size="20" font-weight="700">class   Modelo conceptual de evaluación ocupacional</text>
 <text x="15" y="900" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">UTEQ  /  Sistema de Gestión Médica Ocupacional</text>
-<text x="1145" y="900" stroke="none" fill="#111" text-anchor="end" font-size="15" font-weight="400">Borrador para revisión  ·  13 de diciembre de 2026</text>
+<text x="1145" y="900" stroke="none" fill="#111" text-anchor="end" font-size="15" font-weight="400">Versión para validación · 16 de diciembre de 2026</text>
 <rect x="50" y="124" width="314" height="135" rx="0" fill="#fff"/>
 <text x="207" y="152" stroke="none" fill="#111" text-anchor="middle" font-size="20" font-weight="700">Persona</text>
 <path d="M50 168h314" fill="none" />
@@ -72,5 +72,5 @@
 <text x="930" y="575" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">El certificado se genera</text>
 <text x="930" y="596" stroke="none" fill="#111" text-anchor="start" font-size="15" font-weight="400">tras cerrar la evaluación.</text>
 <path d="M848 579H917" fill="none" stroke-dasharray="7 4"/>
-<text x="35" y="861" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">ERS v0.1  /  RF-008, RF-010, RF-012, RF-013, RF-018 a RF-020, RN-005 y CA-06</text>
+<text x="35" y="861" stroke="none" fill="#111" text-anchor="start" font-size="16" font-weight="400">ERS v0.3  /  RF-008, RF-010, RF-012, RF-013, RF-018 a RF-020, RN-005 y CA-06</text>
 </svg>

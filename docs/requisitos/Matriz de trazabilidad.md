@@ -1,6 +1,6 @@
-# Matriz de trazabilidad · ERS v0.2
+# Matriz de trazabilidad · ERS v0.3
 
-**16 de diciembre de 2026 · Borrador para revisión del equipo y del Departamento Médico**
+**16 de diciembre de 2026 · Versión para validación con el Departamento Médico**
 
 La [ERS](levantamiento-uteq.tex) contiene la redacción de referencia de los 50 requisitos funcionales, 16 requisitos de calidad y 10 reglas de negocio. Esta matriz permite partir de una necesidad, localizar el proceso afectado y revisar el resultado esperado. Todas las verificaciones están propuestas y pendientes de ejecución.
 
@@ -22,7 +22,7 @@ La [ERS](levantamiento-uteq.tex) contiene la redacción de referencia de los 50 
 | Seguimiento | CU-12 abrir caso · CU-13 programar controles y revisar alertas · CU-14 registrar evolución · CU-15 generar informe | [Mapa de módulos](../arquitectura/mapa-modulos.svg) |
 | Riesgos y reportes | CU-16 gestionar y consultar riesgos · CU-17 consultar y exportar reportes | [Mapa de módulos](../arquitectura/mapa-modulos.svg) |
 
-Los modelos son borradores. La receta desde la evaluación se propone como variante de CU-03. La gestión de vigencia laboral asociada a CU-16 requiere delimitar responsabilidades en PV-013. Las fichas individuales siguen en revisión.
+Los modelos apoyan la validación. Cada integrante revisa las vistas de su módulo. La receta desde la evaluación se propone como variante de CU-03. La gestión de vigencia laboral asociada a CU-16 requiere delimitar responsabilidades en PV-013. Queda pendiente integrar las fichas individuales.
 
 ## Requisitos funcionales
 
@@ -53,7 +53,7 @@ Los modelos son borradores. La receta desde la evaluación se propone como varia
 | RF-015 | Signos y examen físico | F1 | CU-03 | CA-09 | PV-002 |
 | RF-016 | Adjuntos de exámenes | F1 | CU-03 | CA-04, CA-09 | PV-011 |
 | RF-017 | Diagnóstico ocupacional CIE-10 | F1 | CU-03 | CA-09 | PV-004 |
-| RF-018 | Aptitud ocupacional | F1, F5 65–79 | CU-05 | CA-03, CA-09 | PV-002 |
+| RF-018 | Aptitud ocupacional | F1, F5 65–79 | CU-05 | CA-03, CA-06, CA-09 | PV-002 |
 | RF-019 | Evaluaciones anteriores | F1, D1 | CU-04 | CA-06 | PV-001 |
 | RF-020 | Tipo de evaluación | F1 | CU-03 | CA-02, CA-06, CA-09 | PV-001, PV-002 |
 | RF-021 | Profesional responsable | F3 | CU-03, CU-06 | CA-08, CA-09 | PV-008 |
@@ -71,7 +71,7 @@ Los modelos son borradores. La receta desde la evaluación se propone como varia
 | RF-028 | Receta según evento | F1, F3, F5 65–79 | CU-03, CU-08 | CA-03, CA-10, CA-11 | PV-002 |
 | RF-029 | Certificado de consulta | F1, F3, F5 65–79 | CU-09 | CA-03, CA-10 | PV-002 |
 | RF-030 | Historial cronológico | F1 | CU-07 | CA-03, CA-10 | PV-011 |
-| RF-031 | Origen de cada documento | F1, F3 | CU-03, CU-05, CU-08, CU-09 | CA-03, CA-10, CA-11 | PV-002 |
+| RF-031 | Evento único de origen de cada documento | F1, F3 | CU-03, CU-05, CU-08, CU-09 | CA-03, CA-06, CA-10, CA-11 | PV-002 |
 
 ### Seguimiento
 
@@ -138,12 +138,24 @@ El origen común es F2. Las comprobaciones técnicas se realizarán en fases pos
 | RN-002 | F3 | RF-006, RF-021, RF-022 | CA-08 y CA-10. Cada atención identifica al profesional correspondiente. |
 | RN-003 | Solo F2 | RF-004, RF-021 | CA-08. La desactivación preserva lo registrado. |
 | RN-004 | Solo F2 | RF-005, RF-048 | CA-07 y CA-17. Un usuario sin permiso clínico no ve datos nominales. |
-| RN-005 | F1, F3 | RF-018, RF-028, RF-029, RF-031 | CA-03 y CA-11. Verificar persona, profesional y evento en cada documento. |
+| RN-005 | F1, F3 | RF-018, RF-028, RF-029, RF-031 | CA-03, CA-06 y CA-11. Verificar persona, profesional y un único evento en cada documento. |
 | RN-006 | F1 | RF-034, RF-035 | CA-12. Comparar la fecha indicada por la médica con la guardada y denegar cambios a perfiles sin permiso. |
 | RN-007 | F1 | RF-017, RF-025, RF-027 | CA-09 y CA-10. La selección del catálogo requiere confirmación profesional para incorporarse al registro. |
 | RN-008 | F3 | RF-012, RF-018, RF-029 | CA-09 y CA-10. Revisar los campos exigidos en cada formato aprobado en PV-002. |
 | RN-009 | Solo F2 | RF-007, RNF-014 | CA-08. La corrección conserva la versión anterior y la autoría. |
 | RN-010 | Solo F2 | RF-038, RF-050 | CA-13 y CA-17. Comparar campos compartidos con lo permitido para cada destinatario en PV-007 y PV-011. |
+
+## Cambios de la ERS v0.3
+
+| Hallazgo | Requisitos y casos | Resultado que se revisará |
+|---|---|---|
+| H01 | RF-004, RF-041 · CU-11 y CU-16 | CA-07, CA-08 y CA-15 distinguen acceso, autoría y vigencia laboral. La autoridad sobre altas y bajas se decide en PV-013. |
+| H02 | RF-028, RF-031, RN-005 · CU-03 y CU-08 | CA-10 y CA-11 distinguen los orígenes posibles. Una receta de evaluación no crea una consulta. Revisar el modelo 11 tras PV-012. |
+| H03 | RF-045 a RF-049 · CU-17 | CA-16 cuenta dos consultas y una persona para A. Confirmar las métricas con PV-015. |
+| H04 y H09 | RF-005, RF-007, RF-050, RNF-014 · CU-11 y CU-17 | CA-08 y CA-17 describen permisos y evidencia esperada. Acordar perfiles y rectificaciones en PV-007, PV-008 y PV-011. |
+| H05 y H06 | RF-008, RF-010, RF-013 y RF-018 · CU-01 a CU-05 | CA-01, CA-05, CA-06 y CA-18 cubren apertura y emisión. Resolver excepciones de identidad, reanudación y formatos en PV-001, PV-002 y PV-014. |
+| H07 y H08 | RF-020, RF-034 a RF-037 · CU-03, CU-13 y CU-14 | CA-12 y CA-13 se completarán con los acuerdos sobre alertas y reintegro de PV-001, PV-002 y PV-006. |
+| H10 | RF-034 y RF-041 · CU-13 y CU-16 | CA-12 y CA-15 distinguen control y vínculo. Resolver simultaneidad y reingreso en PV-013. |
 
 ## Revisión de la fase 1
 
