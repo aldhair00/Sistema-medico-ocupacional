@@ -8,7 +8,7 @@
 
 El **Sistema Web de Gestión Médica Ocupacional** es una aplicación web institucional que se desarrolla como proyecto de **prácticas preprofesionales** de la Carrera de Ingeniería de Software de la UTEQ. Reúne en un expediente único por persona la historia clínica ocupacional, las atenciones médicas, los exámenes, las recetas, los certificados y el seguimiento de casos. Hoy esa información está repartida en carpetas, hojas de cálculo y formularios separados.
 
-> **Estado actual:** análisis y diseño. La ERS v0.1 está en revisión con el Departamento Médico; todavía no se ha iniciado la implementación.
+> **Estado actual:** análisis y diseño. La ERS v0.2 está lista para revisión del equipo y validación con el Departamento Médico. La implementación sigue pendiente.
 
 ---
 
@@ -115,7 +115,8 @@ Cada profesional tiene su propia cuenta. Al desactivar una cuenta se conserva la
 
 | Documento | Ubicación | Estado |
 |---|---|---|
-| Especificación de Requisitos de Software (ERS) — 50 RF, 16 RNF, 10 RN | `docs/requisitos/` | v0.1 — borrador en revisión |
+| Especificación de Requisitos de Software (ERS) — 50 RF, 16 RNF, 10 RN | [ERS](docs/requisitos/levantamiento-uteq.tex) | v0.2 — borrador en revisión |
+| Matriz de trazabilidad — 76 elementos y 18 escenarios | [Matriz](docs/requisitos/Matriz%20de%20trazabilidad.md) | Verificaciones propuestas |
 | Documento de arquitectura (arc42) | `docs/arquitectura/arquitectura-arc42.md` | Pendiente |
 | Diagramas C4 (contexto, contenedores, componentes) | `docs/arquitectura/c4/` | Pendiente |
 | Registros de decisiones (ADR) | `docs/arquitectura/adr/` | Pendiente |
@@ -128,7 +129,7 @@ Cada profesional tiene su propia cuenta. Al desactivar una cuenta se conserva la
 
 | Fase | Objetivo principal | Estado |
 |---|---|---|
-| 1 | Levantamiento de información y ERS v0.1 | Completado |
+| 1 | Levantamiento, ERS v0.2 y matriz de trazabilidad | Documentado, pendiente de revisión del equipo |
 | 2 | Validación de la ERS y del MVP con el Departamento Médico | En curso |
 | 3 | Arquitectura: C4, arc42 y ADR | Pendiente |
 | 4 | Modelo de datos y prototipos de interfaz | Pendiente |
