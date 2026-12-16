@@ -1,6 +1,6 @@
 # Requisitos del sistema médico ocupacional de la UTEQ
 
-**Estado** · Borrador actualizado el 12 de diciembre de 2026. El equipo informó de una reunión de validación con la doctora. Falta recoger los acuerdos por requisito y confirmar el alcance aprobado.
+**Estado** · Versión para validación del 16 de diciembre de 2026 · [ERS v0.3](levantamiento-uteq.tex) · [Matriz de trazabilidad](Matriz%20de%20trazabilidad.md). El equipo informó de una reunión de validación con la doctora. Falta recoger los acuerdos por requisito y confirmar el alcance aprobado.
 
 ## Problema y fuentes
 
@@ -33,19 +33,19 @@ El [análisis del primer flujo](ficha-inicial.md) relaciona estos escenarios con
 | ID provisional | Requisito o propuesta | Fuente y estado | Criterio de aceptación propuesto |
 |---|---|---|---|
 | EXP-01 | Buscar y abrir un expediente existente. | F1 · Necesidad levantada. Campos de búsqueda y permisos por validar. | Si la persona ya está registrada, la doctora selecciona la coincidencia correcta y abre el expediente con los datos guardados. |
-| EXP-02 | Registrar el expediente si la persona todavía no tiene uno. | F1 · Necesidad levantada. Datos mínimos y población por validar. | Al registrar por primera vez en el sistema a una persona con años de trabajo en la UTEQ, se abre su expediente sin generar automáticamente una evaluación de ingreso. |
+| EXP-02 | Registrar el expediente si la persona todavía no tiene uno. | F1 · Necesidad levantada. RF-008 y CA-05 proponen tipo y número de documento, nombres y apellidos. Validar excepciones en PV-014. | Al registrar por primera vez en el sistema a una persona con años de trabajo en la UTEQ, se abre su expediente sin generar automáticamente una evaluación de ingreso. |
 | EXP-03 | Resolver coincidencias ambiguas y prevenir expedientes duplicados. | Derivado de F1 · Propuesta, pendiente de validar. | Si dos personas comparten nombre, hay información autorizada para distinguirlas. Si al registrar se detecta un identificador que ya corresponde a una persona, se ofrece revisar el expediente existente. |
 | EXP-04 | Reutilizar la identificación e iniciar el proceso que corresponda desde el expediente. | F1 · Necesidad levantada. Elegibilidad y permisos por validar. | Al iniciar una consulta diaria o una evaluación ocupacional para una persona elegible, el nuevo evento queda vinculado al mismo expediente que sus atenciones anteriores y reutiliza los datos de identificación. |
 
 ## Revisión de la maqueta y los requisitos · F5
 
-Las referencias de línea corresponden a la transcripción recibida. Se registran comentarios sobre la maqueta y propuestas para revisar la [ERS v0.1](levantamiento-uteq.tex). La aprobación del alcance y las prioridades sigue pendiente.
+Las referencias de línea corresponden a la transcripción recibida. Se registran comentarios sobre la maqueta y propuestas para revisar la ERS v0.1. La [versión vigente](levantamiento-uteq.tex) incorpora las precisiones registradas. La aprobación del alcance y las prioridades sigue pendiente.
 
 | Tema y líneas de F5 | Evidencia de la entrevista | Implicación para la revisión |
 |---|---|---|
-| Antecedentes y reportes · 7–15 | Se pide prioridad alta para localizar por antecedente a las personas afectadas, contarlas y poder identificarlas. Se mencionan estadísticas mensuales de atenciones. | Revisar la prioridad media de RF-048 y distinguir el recuento de personas del total de atenciones de RF-045. Confirmar por separado los permisos de consulta nominal y exportación de RF-050. |
-| Evaluación previa al ingreso · 25–49 y 93–119 | Se desea recuperar datos mediante la cédula. Quien llega para la evaluación de ingreso puede aún no constar en los registros institucionales. | Ampliar EXP-02 y RF-008 para contemplar este caso. Confirmar datos mínimos y fuente alternativa. El acceso al SGA, Registro Civil o Talento Humano y la carga desde Excel siguen como opciones por evaluar en PV-003 y PV-009. |
-| Salida de un servidor · 51–59 | Se necesita conocer el número exacto de servidores activos y reflejar las salidas. | Proponer que se registre el fin del vínculo laboral conservando el expediente. RF-004 se refiere a cuentas de acceso. Falta definir quién confirma las altas y bajas, su fecha efectiva y el tratamiento de reingresos y vínculos simultáneos. |
+| Antecedentes y reportes · 7–15 | Se pide prioridad alta para localizar por antecedente a las personas afectadas, contarlas y poder identificarlas. Se mencionan estadísticas mensuales de atenciones. | Validar el cambio propuesto de media a alta en RF-048 y distinguir el recuento de personas del total de atenciones de RF-045. Confirmar por separado los permisos de consulta nominal y exportación de RF-050. |
+| Evaluación previa al ingreso · 25–49 y 93–119 | Se desea recuperar datos mediante la cédula. Quien llega para la evaluación de ingreso puede aún no constar en los registros institucionales. | EXP-02 y RF-008 contemplan el alta manual. Confirmar las excepciones en PV-014. El acceso al SGA, Registro Civil o Talento Humano y la carga desde Excel siguen como opciones por evaluar en PV-003 y PV-009. |
+| Salida de un servidor · 51–59 | Se necesita conocer el número exacto de servidores activos y reflejar las salidas. | RF-041 y CA-15 proponen registrar el fin del vínculo conservando el expediente. RF-004 se refiere a cuentas de acceso. Falta definir quién confirma las altas y bajas, su fecha efectiva y el tratamiento de reingresos y vínculos simultáneos. |
 | Seguimiento e informes · 3–7 y 63 | Se revisan controles, alertas, reintegros y generación de informes a partir de información existente. | Mantener la distinción de F1 entre datos reutilizables y valoración redactada por la médica. Precisar cómo se revisa, guarda e imprime el informe de RF-038 y RF-039. |
 | Recetas y certificados · 3 y 65–79 | Se distingue el certificado de aptitud del certificado de consulta. Se cuestiona el formato de la receta y se pide simplificarlo. | Solicitar la plantilla vigente y confirmar sus campos obligatorios antes de modificar RF-028 o dar por resuelto PV-002. |
 
@@ -69,6 +69,9 @@ Las referencias de línea corresponden a la transcripción recibida. Se registra
 | 2026-12-08 | Se retomó el levantamiento y se documentó el primer flujo para validar. | F1 y escenarios EXP-01 a EXP-04. Pendientes la confirmación de población, el cotejo con la ERS y la validación con la doctora. |
 | 2026-12-12 | Se cotejaron EXP-01 a EXP-04 con la ERS y las transcripciones. Se separó la apertura del expediente de la evaluación de ingreso. | [Primer flujo](ficha-inicial.md) y [glosario](../../GLOSSARY.md). Pendientes los acuerdos sobre población, identificación, campos mínimos, perfiles y lugares de acceso. |
 | 2026-12-12 | Se contrastó F5 con el primer flujo y la ERS v0.1. | Pendientes la fecha de la entrevista, las reglas de vigencia laboral, la prioridad de RF-048 y las plantillas definitivas. |
+| 2026-12-16 | Se consolidó la ERS v0.2 con 18 escenarios y se trazaron 50 RF, 16 RNF y 10 RN. | [Matriz de trazabilidad](Matriz%20de%20trazabilidad.md). Pendientes la revisión del equipo y la validación de PV-001 a PV-015 con los responsables. |
+| 2026-12-16 | ERS v0.3. Se separaron cuenta y vínculo laboral, se precisó el origen de los documentos y se corrigió el ejemplo estadístico. CA-06 incluye la emisión de aptitud de la periódica. | [Seguimiento de H01 a H10](Revisión%20y%20cierre%20de%20la%20fase%201.md). Pendientes la decisión del equipo, el contraste de modelos y los acuerdos institucionales. |
+| 2026-12-16 | Fase 2. Se documentaron CU-01 a CU-05 y la secuencia 06 según la ERS v0.3. | Pendientes la revisión cruzada, la validación con la médica y la decisión sobre la receta de evaluación en PV-012. |
 
 Este registro respalda la evidencia de prácticas. Las horas se incorporarán a partir del tiempo efectivamente registrado.
 
@@ -79,4 +82,7 @@ Este registro respalda la evidencia de prácticas. Las horas se incorporarán a 
 
 ## Fichas de casos de uso
 
-- [Fichas de casos de uso CU-06 a CU-11](Casos%20de%20uso%20de%20Herrera.md). Documentan la atención diaria, el historial, la emisión de documentos, el inicio y cierre de sesión y la administración de cuentas y roles.
+- [CU-01 a CU-05 · Historia clínica ocupacional](Casos%20de%20uso%20de%20historia%20clínica%20ocupacional.md). Incluyen búsqueda, registro manual, evaluación, consulta de antecedentes ocupacionales y emisión de aptitud.
+- [06 · Secuencia de evaluación ocupacional y certificado de aptitud](06%20Secuencia%20de%20evaluación%20ocupacional%20y%20certificado%20de%20aptitud.svg) · [Fuente PlantUML](06%20Secuencia%20de%20evaluación%20ocupacional%20y%20certificado%20de%20aptitud.puml). Recorrido de la periódica con historial opcional, cierre y emisión.
+- CU-12 a CU-17 pendientes de integrar para vigilancia, riesgos y reportes.
+- Fichas CU-06 a CU-11 pendientes de incorporar al repositorio. La [matriz](Matriz%20de%20trazabilidad.md) recoge la atención diaria, el historial, la emisión de documentos, el inicio y cierre de sesión y la administración de cuentas y roles.

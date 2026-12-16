@@ -51,7 +51,7 @@
 <text x="511" y="365" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-008 y RF-010</text>
 <ellipse cx="511" cy="407" rx="195" ry="23" fill="#fff"/>
 <text x="511" y="406" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Registrar evaluación ocupacional</text>
-<text x="511" y="424" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-012 a RF-017, RF-020 y RF-021</text>
+<text x="511" y="424" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-012–017, 020–021 y 028, 031</text>
 <ellipse cx="511" cy="454" rx="195" ry="23" fill="#fff"/>
 <text x="511" y="453" font-size="17" font-weight="400" text-anchor="middle" stroke="none" fill="#111">Emitir certificado ocupacional</text>
 <text x="511" y="471" font-size="13" font-weight="400" text-anchor="middle" stroke="none" fill="#111">RF-018</text>
@@ -124,7 +124,7 @@
 <text x="45" y="1009" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">autoría y auditoría</text>
 <text x="45" y="1029" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">en las operaciones.</text>
 <text x="45" y="1049" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">RF-005 a RF-007</text>
-<text x="32" y="1149" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">ERS v0.1 · RF por caso de uso · Las dos figuras de la médica representan el mismo rol.</text>
+<text x="32" y="1149" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">ERS v0.3 · CU-03 admite receta de evaluación (CA-11, PV-012). Las dos figuras de la médica representan el mismo rol.</text>
 <text x="15" y="1191" font-size="15" font-weight="400" text-anchor="start" stroke="none" fill="#111">UTEQ  /  Sistema de Gestión Médica Ocupacional</text>
-<text x="1535" y="1191" font-size="15" font-weight="400" text-anchor="end" stroke="none" fill="#111">Borrador para revisión  ·  13 de diciembre de 2026</text>
+<text x="1535" y="1191" font-size="15" font-weight="400" text-anchor="end" stroke="none" fill="#111">Versión para validación · 16 de diciembre de 2026</text>
 </svg>

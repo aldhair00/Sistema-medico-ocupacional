@@ -1,0 +1,25 @@
+@startuml
+!pragma layout elk
+skinparam shadowing false
+skinparam monochrome true
+hide empty description
+title 13 Estados de un control médico\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
+
+state "Pendiente" as Pendiente
+state "Vencido" as Vencido
+state "Atendido" as Atendido
+
+[*] --> Pendiente : programar control\n[profesional autorizado]
+Pendiente --> Vencido : pasa la fecha programada
+Pendiente <-- Vencido : reprogramar\n/ conservar fecha anterior
+Pendiente --> Atendido : registrar resultado\n[datos completos]
+Vencido --> Atendido : registrar resultado\n[datos completos]
+Atendido --> [*]
+
+legend
+CU-13 y CU-14 · RF-034 a RF-036 · RN-006 y RN-009 · CA-12
+Pendiente y Vencido aparecen en las alertas. El vencimiento se calcula por fecha (propuesta).
+PV-006: estado el día previsto, fin de la alerta, canal y destinatarios.
+Por acordar: controles sin atender al cerrar el caso y ausencia de la persona.
+endlegend
+@enduml

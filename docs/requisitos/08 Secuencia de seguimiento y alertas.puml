@@ -1,0 +1,89 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+hide footbox
+title 08 Secuencia de seguimiento y alertas\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
+actor "Médica ocupacional" as M
+participant "Interfaz clínica" as UI
+participant "Sesión y permisos" as P
+participant "Seguimiento" as S
+participant "Persistencia" as DB
+== CU-13 · Programación del control ==
+M -> UI : Seleccionar caso abierto\ny programar control con fecha
+UI -> S : Solicitar programación para el caso seleccionado
+S -> P : Verificar sesión y permiso de programación
+P --> S : Resultado e identidad profesional
+break Acceso denegado
+S --> UI : Rechazar la operación sin datos clínicos
+UI --> M : Informar denegación
+end
+break Fecha ausente o no válida
+S --> UI : Indicar el campo por corregir
+UI --> M : Conservar los datos ingresados
+end
+S -> DB : Guardar control pendiente vinculado al caso,\nfecha y profesional. Auditar
+DB --> S : Resultado del guardado
+break Guardado sin confirmar
+S --> UI : Informar fallo y permitir reintento
+UI --> M : Control no programado
+end
+S --> UI : Confirmar control programado
+UI --> M : Mostrar el control en el caso
+== CU-13 · Revisión de alertas ==
+M -> UI : Abrir controles pendientes y vencidos
+UI -> S : Solicitar alertas de los casos autorizados
+S -> P : Verificar permiso de consulta
+P --> S : Resultado de acceso
+break Consulta denegada
+S --> UI : Denegar sin devolver controles
+UI --> M : Informar denegación
+end
+S -> DB : Leer controles sin atender y registrar acceso
+DB --> S : Controles con su fecha programada
+S -> S : Comparar cada fecha con la fecha de revisión.\nPendiente si no ha pasado, vencido si pasó sin atención
+S --> UI : Listado de pendientes y vencidos
+UI --> M : Mostrar alertas dentro del sistema
+opt La médica cambia la fecha del control
+M -> UI : Indicar nueva fecha
+UI -> S : Solicitar reprogramación del control
+S -> P : Verificar permiso de modificación
+P --> S : Resultado e identidad profesional
+break Sin permiso
+S --> UI : Rechazar cambio y conservar la fecha actual
+UI --> M : Informar denegación
+end
+S -> DB : Guardar nueva fecha conservando la anterior\ny su autoría. Auditar
+DB --> S : Resultado del guardado
+alt Reprogramación confirmada
+S -> S : Volver a clasificar con la nueva fecha
+S --> UI : Control reprogramado
+UI --> M : Mostrar el control con su nuevo estado
+else Guardado sin confirmar
+S --> UI : Conservar la fecha anterior e informar fallo
+UI --> M : Reprogramación no aplicada
+end
+end
+== CU-14 · Registro del resultado ==
+M -> UI : Seleccionar control y registrar\nresultado y evolución
+UI -> S : Enviar resultado del control
+S -> P : Validar permiso de registro
+P --> S : Resultado y profesional
+break Sin permiso o datos incompletos
+S --> UI : Denegar o indicar campos pendientes
+UI --> M : Control sin cambios
+end
+S -> DB : Guardar evolución, marcar control atendido,\nfecha y profesional. Auditar
+DB --> S : Resultado del guardado
+alt Resultado guardado
+S --> UI : Confirmar control atendido
+UI --> M : Retirar el control del listado pendiente\ny conservar los demás
+else Guardado sin confirmar
+S --> UI : Mantener el control pendiente e informar fallo
+UI --> M : Verificar antes de reintentar
+end
+legend
+CU-13 y CU-14 · RF-005 a RF-007 y RF-034 a RF-036 · RN-006 y RN-009 · CA-12
+CU-12 precede al flujo si el caso no existe. Las alertas se muestran dentro del sistema.
+PV-006: estado el día previsto, fin de la alerta, canal externo y destinatarios.
+endlegend
+@enduml

@@ -1,6 +1,6 @@
 # Buscar, registrar y abrir un expediente
 
-**12 de diciembre de 2026 · Borrador para revisión con la médica y TIC.** La aprobación sigue pendiente según la [ERS](levantamiento-uteq.tex), sección «Aprobación del documento». Los códigos EXP del [primer flujo](requirements.md) son provisionales.
+**16 de diciembre de 2026 · ERS v0.3 · Versión para validación con la médica y TIC.** La aprobación sigue pendiente según la [ERS](levantamiento-uteq.tex), sección «Aprobación del documento». Los códigos EXP del [primer flujo](requirements.md) son provisionales.
 
 ## Necesidad documentada
 
@@ -13,7 +13,7 @@ La tabla distingue lo mencionado en las transcripciones de F1 de lo que falta de
 | Momento | Evidencia y alcance | Decisión pendiente |
 |---|---|---|
 | Buscar a la persona | Se menciona la búsqueda por nombre o cédula. RF-009 incluye también apellidos. Audio 1, líneas 125–129 y audio 3, líneas 91–99. | ¿Qué dato adicional puede mostrarse para distinguir homónimos antes de abrir un expediente? |
-| Crear el expediente | Se mencionan cédula, nombres, apellidos, fecha de nacimiento y puesto de trabajo. Audio 1, líneas 3–21 y 127, y audio 3, líneas 3–7. RF-008 recoge datos personales y laborales. | ¿Qué datos se exigen para guardar el registro y cuáles se completan después? ¿Qué documento alternativo se admite? |
+| Crear el expediente | Se mencionan cédula, nombres, apellidos, fecha de nacimiento y puesto de trabajo. Audio 1, líneas 3–21 y 127, y audio 3, líneas 3–7. RF-008 propone abrir con tipo y número de documento, nombres y apellidos. El puesto se completa al preparar la evaluación. | Confirmar estos mínimos en PV-014. ¿Cómo se procede si el documento falta o ha cambiado y quién resuelve una coincidencia dudosa? |
 | Consultar antecedentes de atención | La médica quiere localizar la fecha, el motivo y el tratamiento de consultas anteriores. Audio 3, líneas 91–103. RF-011 y RF-024 a RF-026. | ¿Quién puede consultar el detalle clínico y qué información basta para identificar a la persona? |
 | Completar la ficha médica ocupacional | Se mencionan datos institucionales, puesto, lateralidad y fecha de atención. Audio 1, líneas 3–27. RF-012 y RF-013. | Confirmar la versión del formulario y los campos que se reutilizan. El RUC corresponde a la institución. |
 
@@ -45,7 +45,7 @@ Los ejemplos son ficticios. Las etiquetas A, B y C representan personas de prueb
 | Registro repetido | Intentar registrar otra vez el identificador de A. Se ofrece revisar su expediente y sigue existiendo uno solo con las dos atenciones originales. | [ERS](levantamiento-uteq.tex) RF-010, RNF-010, CA-01 · [Resumen](requirements.md) EXP-03 |
 | Acceso restringido | Una cuenta administrativa sin permiso clínico intenta abrir el historial de A. No se muestra contenido clínico. | [ERS](levantamiento-uteq.tex) RF-005, RNF-003, RN-004 · [Resumen](requirements.md) «Decisiones pendientes», punto 2 |
 | Autoría | Con una cuenta autorizada, registrar a C y volver a abrir su expediente. En la auditoría se puede identificar quién realizó el registro y el acceso. | [ERS](levantamiento-uteq.tex) RF-006, RF-007, RNF-005 |
-| Sin integración externa | Con las consultas externas deshabilitadas, buscar a A en los registros existentes y abrir su expediente. En un escenario independiente, registrar a C con los datos mínimos que se acuerden. Ambas acciones se completan sin consultar un servicio externo. | [ERS](levantamiento-uteq.tex) RF-008, RF-009, PV-003 y «Funcionalidades condicionadas» |
+| Sin integración externa | Con las consultas externas deshabilitadas, buscar a A en los registros existentes y abrir su expediente. En un escenario independiente, registrar a C con tipo y número de documento, nombres y apellidos según RF-008. Ambas acciones se completan sin consultar un servicio externo. | [ERS](levantamiento-uteq.tex) RF-008, RF-009, PV-003 y «Funcionalidades condicionadas» |
 | Búsqueda interrumpida | Se pierde la conexión antes de que termine la búsqueda de A. La médica puede distinguir el fallo de una búsqueda sin coincidencias. Al reintentar se recupera el expediente original de A. | Propuesta derivada de RF-010 y RNF-010. Pendiente de validación. |
 
 ### Dos escenarios adicionales para validar el alcance

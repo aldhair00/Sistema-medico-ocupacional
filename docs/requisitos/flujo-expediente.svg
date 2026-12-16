@@ -5,7 +5,7 @@
 <path d="M14 52H455L470 37V14" fill="none"/>
 <text x="29" y="40" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="start">act   Apertura del expediente clínico</text>
 <text x="16" y="1339" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">UTEQ   /   Sistema de Gestión Médica Ocupacional</text>
-<text x="1124" y="1339" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="end">Borrador para revisión   ·   12 de diciembre de 2026</text>
+<text x="1124" y="1339" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="end">Versión para validación · 16 de diciembre de 2026</text>
 <circle cx="450" cy="78" r="10" fill="black"/>
 <path d="M450 88 L450 108" fill="none"/>
 <path d="M444 96 L450 108 L456 96" fill="none"/>
@@ -50,7 +50,7 @@
 <text x="858" y="525" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="start">[con permiso]</text>
 <rect x="702" y="544" width="286" height="56" rx="14"/>
 <text x="845" y="567.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">Verificar identidad y completar</text>
-<text x="845" y="589.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">los datos mínimos aplicables</text>
+<text x="845" y="589.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">los datos mínimos de RF-008</text>
 <path d="M845 600 L845 636" fill="none"/>
 <path d="M839 624 L845 636 L851 624" fill="none"/>
 <rect x="702" y="636" width="286" height="56" rx="14"/>
