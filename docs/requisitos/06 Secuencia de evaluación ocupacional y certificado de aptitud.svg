@@ -3,7 +3,7 @@
 <rect width="100%" height="100%" fill="white" stroke="none"/>
 <text x="28" y="42" font-size="28" text-anchor="start" font-weight="700" stroke="none" fill="#111">06   Secuencia de evaluación ocupacional y certificado de aptitud</text>
 <text x="28" y="73" font-size="18" text-anchor="start" font-weight="400" stroke="none" fill="#111">UTEQ   /   Historia clínica ocupacional   /   Evaluación periódica</text>
-<text x="1740" y="73" font-size="17" text-anchor="end" font-weight="400" stroke="none" fill="#111">ERS v0.3   ·   Versión para validación   ·   16 dic 2026</text>
+<text x="1740" y="73" font-size="17" text-anchor="end" font-weight="400" stroke="none" fill="#111">ERS v0.3   ·   Versión para validación</text>
 <path d="M26 90 L1744 90"/>
 <circle cx="165" cy="110" r="8"/>
 <path d="M165 118 v19 l-13 14 M165 137 l13 14 M148 125 h34"/>
@@ -126,17 +126,17 @@
 <rect x="24" y="1388" width="1720" height="36" fill="white"/>
 <text x="884" y="1413" font-size="19" text-anchor="middle" font-weight="700" stroke="none" fill="#111">CU-03 · Valoración actual y cierre</text>
 <rect x="168" y="1441" width="284" height="19" fill="white" stroke="none"/>
-<text x="310" y="1456" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Confirmar puesto y registrar</text>
+<text x="310" y="1456" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Confirmar puesto. Registrar</text>
 <rect x="168" y="1460" width="284" height="19" fill="white" stroke="none"/>
-<text x="310" y="1475" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">hallazgos, diagnóstico y aptitud</text>
+<text x="310" y="1475" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">hallazgos, CIE-10 y aptitud</text>
 <path d="M165 1484 L455 1484"/>
 <path d="M443 1479 L455 1484 L443 1489 Z" fill="#111"/>
 <rect x="168" y="1504" width="284" height="19" fill="white" stroke="none"/>
-<text x="310" y="1519" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Solicitar cierre</text>
+<text x="310" y="1519" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Revisar indicaciones y pedir cierre</text>
 <path d="M165 1528 L455 1528"/>
 <path d="M443 1523 L455 1528 L443 1533 Z" fill="#111"/>
 <rect x="513" y="1548" width="464" height="19" fill="white" stroke="none"/>
-<text x="745" y="1563" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Enviar valoración actual para cierre</text>
+<text x="745" y="1563" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Enviar valoración y recomendaciones para cierre</text>
 <path d="M455 1572 L1035 1572"/>
 <path d="M1023 1567 L1035 1572 L1023 1577 Z" fill="#111"/>
 <rect x="748" y="1592" width="284" height="19" fill="white" stroke="none"/>
@@ -186,7 +186,7 @@
 <path d="M1035 2084 L455 2084" stroke-dasharray="7 5"/>
 <path d="M467 2079 L455 2084 L467 2089" />
 <rect x="168" y="2104" width="284" height="19" fill="white" stroke="none"/>
-<text x="310" y="2119" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Habilitar solicitud de aptitud</text>
+<text x="310" y="2119" font-size="16" text-anchor="middle" font-weight="400" stroke="none" fill="#111">Habilitar solicitud de certificado</text>
 <path d="M455 2128 L165 2128" stroke-dasharray="7 5"/>
 <path d="M177 2123 L165 2128 L177 2133" />
 <rect x="24" y="2152" width="1720" height="36" fill="white"/>
@@ -324,4 +324,4 @@
 <path d="M24 3381 V3639 H1744 V3381"/>
 <path d="M24 3656 L1744 3656"/>
 <text x="28" y="3681" font-size="17" text-anchor="start" font-weight="400" stroke="none" fill="#111">CU-01, CU-03, CU-04 y CU-05 · RF-013, RF-018 a RF-021 y RF-031 · CA-06</text>
-<text x="28" y="3710" font-size="17" text-anchor="start" font-weight="400" stroke="none" fill="#111">CU-02 precede al flujo si falta el expediente. La receta se trata en CU-03, variante 6a.</text></svg>
+<text x="28" y="3710" font-size="17" text-anchor="start" font-weight="400" stroke="none" fill="#111">CU-02 precede al flujo si falta el expediente. La receta opcional se vincula a la evaluación con tratamiento (CU-03, variante 6a, CA-11 y PV-012).</text></svg>

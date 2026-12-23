@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1356" viewBox="0 0 1140 1356" role="img" aria-labelledby="t d" font-family="Arial, sans-serif" font-size="18" stroke="#000" stroke-width="1.6" fill="white">
-<title id="t">act   Apertura del expediente clínico</title><desc id="d">Búsqueda, identificación, registro y consulta del expediente con autorización.</desc>
-<rect x="0" y="0" width="1140" height="1356" stroke="none"/>
-<rect x="14" y="14" width="1112" height="1293" rx="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1426" viewBox="0 0 1140 1426" role="img" aria-labelledby="t d" font-family="Arial, sans-serif" font-size="18" stroke="#000" stroke-width="1.6" fill="white">
+<title id="t">act   02   Apertura del expediente clínico</title><desc id="d">Búsqueda, identificación, registro y consulta del expediente con autorización.</desc>
+<rect x="0" y="0" width="1140" height="1426" stroke="none"/>
+<rect x="14" y="14" width="1112" height="1363" rx="0"/>
 <path d="M14 52H455L470 37V14" fill="none"/>
-<text x="29" y="40" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="start">act   Apertura del expediente clínico</text>
-<text x="16" y="1339" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">UTEQ   /   Sistema de Gestión Médica Ocupacional</text>
-<text x="1124" y="1339" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="end">Versión para validación · 16 de diciembre de 2026</text>
+<text x="29" y="40" fill="black" stroke="none" font-size="19" font-weight="bold" text-anchor="start">act   02   Apertura del expediente clínico</text>
+<text x="16" y="1409" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">UTEQ   /   Sistema de Gestión Médica Ocupacional</text>
+<text x="1124" y="1409" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="end">ERS v0.3   ·   Versión para validación</text>
 <circle cx="450" cy="78" r="10" fill="black"/>
 <path d="M450 88 L450 108" fill="none"/>
 <path d="M444 96 L450 108 L456 96" fill="none"/>
@@ -48,9 +48,9 @@
 <path d="M845 497 L845 544" fill="none"/>
 <path d="M839 532 L845 544 L851 532" fill="none"/>
 <text x="858" y="525" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="start">[con permiso]</text>
-<rect x="702" y="544" width="286" height="56" rx="14"/>
-<text x="845" y="567.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">Verificar identidad y completar</text>
-<text x="845" y="589.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">los datos mínimos de RF-008</text>
+<rect x="665" y="544" width="360" height="56" rx="14"/>
+<text x="845" y="567.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">Verificar identidad y registrar a mano</text>
+<text x="845" y="589.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">los datos mínimos (RF-008)</text>
 <path d="M845 600 L845 636" fill="none"/>
 <path d="M839 624 L845 636 L851 624" fill="none"/>
 <rect x="702" y="636" width="286" height="56" rx="14"/>
@@ -64,7 +64,7 @@
 <text x="735" y="730" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="middle">[ya existe]</text>
 <path d="M845 759 L845 798" fill="none"/>
 <path d="M839 786 L845 798 L851 786" fill="none"/>
-<text x="858" y="784" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="start">[nuevo]</text>
+<text x="858" y="784" fill="black" stroke="none" font-size="17" font-weight="normal" text-anchor="start">[sin expediente]</text>
 <rect x="701" y="798" width="288" height="56" rx="14"/>
 <text x="845" y="821.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">Registrar a la persona</text>
 <text x="845" y="843.12" fill="black" stroke="none" font-size="18" font-weight="normal" text-anchor="middle">y crear su expediente</text>
@@ -132,5 +132,6 @@
 <path d="M444 1244 L450 1256 L456 1244" fill="none"/>
 <circle cx="450" cy="1270" r="14" fill="white"/>
 <circle cx="450" cy="1270" r="8" fill="black"/>
-<text x="37" y="1282" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">RF-001, RF-005 y RF-007 a RF-011</text>
+<text x="37" y="1354" fill="black" stroke="none" font-size="16" font-weight="normal" text-anchor="start">CU-01 y CU-02   ·   RF-001, RF-005 y RF-007 a RF-011</text>
+<text x="37" y="1324" fill="black" stroke="none" font-size="16">El registro manual requiere tipo y número de documento, nombres y apellidos. Funciona sin conexión al SGA.</text>
 </svg>

@@ -2,7 +2,7 @@
 skinparam shadowing false
 skinparam monochrome true
 hide footbox
-title 06 Secuencia de evaluación ocupacional y certificado de aptitud\nUTEQ · ERS v0.3 · Versión para validación · 16 dic 2026
+title 06 Secuencia de evaluación ocupacional y certificado de aptitud\nUTEQ · ERS v0.3 · Versión para validación · Evaluación periódica
 actor "Médica ocupacional" as M
 participant "Interfaz clínica" as UI
 participant "Sesión y permisos" as P
@@ -38,9 +38,9 @@ UI --> M : Mantener el FEMO actual
 end
 end
 == CU-03 · Valoración actual y cierre ==
-M -> UI : Confirmar puesto y registrar\nhallazgos, diagnóstico y aptitud
-M -> UI : Solicitar cierre
-UI -> E : Enviar valoración actual para cierre
+M -> UI : Confirmar puesto. Registrar\nhallazgos, CIE-10 y aptitud
+M -> UI : Revisar indicaciones y pedir cierre
+UI -> E : Enviar valoración y recomendaciones para cierre
 E -> P : Validar permiso de cierre
 P --> E : Resultado y profesional
 break Sin permiso o datos incompletos
@@ -54,7 +54,7 @@ E --> UI : Detener la emisión y solicitar verificación
 UI --> M : Mostrar estado sin confirmar
 end
 E --> UI : Confirmar cierre e identificar la periódica
-UI --> M : Habilitar solicitud de aptitud
+UI --> M : Habilitar solicitud de certificado
 == CU-05 · Emisión desde la evaluación cerrada ==
 M -> UI : Solicitar certificado de aptitud
 UI -> D : Consultar autorización para la periódica seleccionada
@@ -93,6 +93,6 @@ UI --> M : Emisión sin confirmar
 end
 legend
 CU-01, CU-03, CU-04 y CU-05 · RF-013, RF-018 a RF-021 y RF-031 · CA-06
-CU-02 precede al flujo si falta el expediente. La receta se trata en CU-03, variante 6a.
+CU-02 precede al flujo si falta el expediente. La receta opcional se vincula a la evaluación con tratamiento (CU-03, variante 6a, CA-11 y PV-012).
 endlegend
 @enduml
